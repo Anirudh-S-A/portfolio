@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import { BackToTop } from "@/components/interactions/back-to-top";
+import { CursorGlow } from "@/components/interactions/cursor-glow";
+import { IntroLoader } from "@/components/interactions/intro-loader";
+import { SmoothScroll } from "@/components/interactions/smooth-scroll";
 import { CommandPalette } from "@/components/interactions/command-palette";
 import { ToastProvider } from "@/components/interactions/toast";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -76,6 +79,9 @@ export default function RootLayout({
             >
               Skip to content
             </a>
+            <IntroLoader />
+            <SmoothScroll />
+            <CursorGlow />
             {children}
             <BackToTop />
             <CommandPalette />

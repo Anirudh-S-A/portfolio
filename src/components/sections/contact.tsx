@@ -16,7 +16,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 py-20 lg:py-28">
       <Container>
         <Reveal>
-          <div className="rounded-xl border border-line bg-accent-subtle px-6 py-14 text-center sm:px-12 lg:py-20">
+          <div className="rounded-xl border border-line bg-accent-subtle px-6 py-12 text-center sm:px-12 lg:py-16">
             <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">
               08 — Contact
             </p>
@@ -57,7 +57,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-10">
+        <div className="mt-6">
           <ContactForm />
         </div>
       </Container>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/cn";
 import { useTheme } from "./theme-provider";
 
@@ -52,30 +53,29 @@ export function ThemeToggle({ className }: { className?: string }) {
   const target = isDark ? "light" : "dark";
 
   return (
-    <button
-      type="button"
-      suppressHydrationWarning
-      onClick={toggleTheme}
-      aria-label={`Switch to ${target} theme`}
-      title={`Switch to ${target} theme`}
-      className={cn(
-        "group inline-flex h-10 items-center gap-2.5 rounded-full border border-line-strong bg-surface px-3.5",
-        "font-mono text-label tracking-[0.14em] text-foreground uppercase shadow-raised",
-        "transition-[background-color,border-color,transform] duration-(--motion-fast) ease-(--ease-standard)",
-        "hover:bg-surface-raised active:translate-y-px",
-        className,
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className="text-accent-strong transition-transform duration-(--motion-fast) ease-(--ease-standard) group-hover:rotate-[20deg]"
+    <Tooltip label={`Switch to ${target} theme`}>
+      <button
+        type="button"
+        suppressHydrationWarning
+        onClick={toggleTheme}
+        aria-label={`Switch to ${target} theme`}
+        title={`Switch to ${target} theme`}
+        className={cn(
+          "group inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground",
+          "transition-[background-color,transform] duration-(--motion-fast) ease-(--ease-standard)",
+          "hover:bg-surface-sunken active:scale-90",
+          className,
+        )}
       >
-        {isDark ? <SunIcon /> : <MoonIcon />}
-      </span>
-      <span aria-hidden="true" suppressHydrationWarning>
-        {isDark ? "Dark" : "Light"}
-      </span>
-      <span className="sr-only">theme</span>
-    </button>
+        <span
+          key={theme}
+          aria-hidden="true"
+          className="animate-enter text-accent-strong transition-transform duration-(--motion-base) ease-(--ease-spring-soft) group-hover:rotate-[25deg] group-hover:scale-110"
+        >
+          {isDark ? <SunIcon /> : <MoonIcon />}
+        </span>
+        <span className="sr-only">theme</span>
+      </button>
+    </Tooltip>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ParallaxInner } from "@/components/interactions/scroll-scrub";
 import type { ProjectMedia, ProjectPattern } from "@/data/projects";
 import { cn } from "@/lib/cn";
 
@@ -27,33 +28,80 @@ export const patternStyles: Record<ProjectPattern, React.CSSProperties> = {
  * Project imagery with graceful fallbacks:
  * - real `src` → next/image (alt required by convention; falls back to caption/label)
  * - no `src`  → labelled abstract pattern tile (clearly a placeholder, never a broken image)
+ *
+ * `parallax` wraps the interior in a scroll-scrubbed drift (ParallaxInner):
+ * the frame stays put in layout while the visual drifts inside it as the
+ * element passes through the viewport. Static under reduced-motion.
  */
 export function ProjectVisual({
   media,
   label,
   className,
   indexLabel,
+  parallax = false,
 }: {
   media: ProjectMedia;
   /** e.g. project title — used for alt fallback and the tile caption. */
   label: string;
   className?: string;
   indexLabel?: string;
+  parallax?: boolean;
 }) {
   const alt = media.alt?.trim() ? media.alt : (media.caption ?? label);
 
-  if (media.src) {
+  const image = media.src ? (
+    <Image
+      src={media.src}
+      alt={alt}
+      fill
+      className="object-cover"
+      sizes="(min-width: 1024px) 50vw, 100vw"
+    />
+  ) : null;
+
+  const patternTile = (
+    <>
+      {indexLabel ? (
+        <span
+          aria-hidden="true"
+          className="absolute top-4 left-5 font-mono text-caption tracking-[0.14em] text-faint"
+        >
+          {indexLabel}
+        </span>
+      ) : null}
+      <span className="mt-auto p-5 font-mono text-caption text-muted">
+        {media.caption ?? `Visual placeholder — ${label}`}
+      </span>
+    </>
+  );
+
+  if (parallax) {
     return (
-      <div className={cn("relative overflow-hidden", className)}>
-        <Image
-          src={media.src}
-          alt={alt}
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-      </div>
+      <ParallaxInner
+        className={cn(
+          "rounded-lg border border-line bg-surface shadow-raised",
+          media.src ? "" : "",
+          className,
+        )}
+      >
+        {media.src ? (
+          <div className="relative h-full w-full">{image}</div>
+        ) : (
+          <div
+            role="img"
+            aria-label={alt}
+            style={patternStyles[media.pattern ?? "dots"]}
+            className="relative flex h-full w-full overflow-hidden bg-surface"
+          >
+            {patternTile}
+          </div>
+        )}
+      </ParallaxInner>
     );
+  }
+
+  if (media.src) {
+    return <div className={cn("relative overflow-hidden", className)}>{image}</div>;
   }
 
   return (
@@ -66,17 +114,7 @@ export function ProjectVisual({
         className,
       )}
     >
-      {indexLabel ? (
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-3 left-4 font-display text-[5.5rem] leading-none font-medium text-foreground/10"
-        >
-          {indexLabel}
-        </span>
-      ) : null}
-      <span className="mt-auto p-5 font-mono text-caption text-muted">
-        {media.caption ?? `Visual placeholder — ${label}`}
-      </span>
+      {patternTile}
     </div>
   );
 }

@@ -14,7 +14,11 @@ export function Writing() {
   const articles = listArticles().slice(0, 3);
 
   return (
-    <section id="writing" aria-labelledby="writing-heading" className="scroll-mt-24 py-20 lg:py-28">
+    <section
+      id="writing"
+      aria-labelledby="writing-heading"
+      className="scroll-mt-24 bg-surface-sunken/45 py-20 lg:py-28"
+    >
       <Container>
         <SectionHeading
           index="07"

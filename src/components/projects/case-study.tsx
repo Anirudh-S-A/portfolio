@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { ArrowLink } from "@/components/ui/link";
-import type { Project } from "@/data/projects";
+import { getProjectNeighbors, type Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { ProjectCard } from "./project-card";
 import { ProjectVisual } from "./project-visual";
 import { TechTagLink } from "./tech-tag";
@@ -76,10 +78,78 @@ function BulletList({ items }: { items: string[] }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero                                                                */
+/* Header + sticky rail (Phase 12 two-column dossier layout)           */
 /* ------------------------------------------------------------------ */
 
 export function CaseStudyHero({ project }: { project: Project }) {
+  return (
+    <header>
+      <Reveal delay={80}>
+        <p className="mt-8 flex flex-wrap items-center gap-3 font-mono text-label tracking-[0.14em] uppercase">
+          <span className="text-accent-strong">{project.category}</span>
+          <span aria-hidden="true" className="text-faint">
+            /
+          </span>
+          <span className="text-muted">{project.yearLabel ?? project.year}</span>
+          {project.status === "example" ? <Badge variant="accent">Template entry</Badge> : null}
+          {project.featured ? <Badge variant="outline">Featured</Badge> : null}
+        </p>
+      </Reveal>
+      <Reveal delay={160}>
+        <h1 className="mt-5 max-w-4xl font-display text-display font-medium text-foreground">
+          {project.title}
+        </h1>
+      </Reveal>
+      <Reveal delay={240}>
+        <p className="mt-6 max-w-prose text-body-lg text-muted">{project.summary}</p>
+      </Reveal>
+
+      {project.status === "example" ? (
+        <Reveal delay={300}>
+          <p className="mt-6 max-w-prose rounded-md border border-dashed border-line-strong bg-surface px-4 py-3 font-mono text-caption text-muted">
+            Template project — content is illustrative structure, not a shipped case study. Real,
+            verified projects replace entries in src/data/projects.ts.
+          </p>
+        </Reveal>
+      ) : null}
+
+      <Reveal delay={320}>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          {project.liveUrl ? (
+            <Button href={project.liveUrl} target="_blank" rel="noopener noreferrer" size="lg">
+              Live demo <span aria-hidden="true">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </Button>
+          ) : null}
+          {project.githubUrl ? (
+            <Button
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              size="lg"
+            >
+              View on GitHub <span aria-hidden="true">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </Button>
+          ) : null}
+          {!project.liveUrl && !project.githubUrl ? (
+            <p className="font-mono text-caption text-faint">
+              No public links yet — they appear here once the project ships.
+            </p>
+          ) : null}
+        </div>
+      </Reveal>
+    </header>
+  );
+}
+
+/**
+ * Sticky rail content (Phase 12): visual + meta card. The page makes this
+ * `lg:sticky lg:top-28` so it stays in view while the case text scrolls.
+ * On mobile it stacks (page order) between header and body.
+ */
+export function CaseStudyRail({ project }: { project: Project }) {
   const meta: Array<[string, string]> = [
     ["Category", project.category],
     ["Year", project.yearLabel ?? String(project.year)],
@@ -87,111 +157,48 @@ export function CaseStudyHero({ project }: { project: Project }) {
   ];
 
   return (
-    <header>
-      <Container className="pt-10 lg:pt-16">
-        <Reveal>
-          <ArrowLink href="/projects">All projects</ArrowLink>
-        </Reveal>
-        <Reveal delay={80}>
-          <p className="mt-8 flex flex-wrap items-center gap-3 font-mono text-label tracking-[0.14em] uppercase">
-            <span className="text-accent-strong">{project.category}</span>
-            <span aria-hidden="true" className="text-faint">
-              /
-            </span>
-            <span className="text-muted">{project.yearLabel ?? project.year}</span>
-            {project.status === "example" ? <Badge variant="accent">Template entry</Badge> : null}
-            {project.featured ? <Badge variant="outline">Featured</Badge> : null}
-          </p>
-        </Reveal>
-        <Reveal delay={160}>
-          <h1 className="mt-5 max-w-4xl font-display text-display font-medium text-foreground">
-            {project.title}
-          </h1>
-        </Reveal>
-        <Reveal delay={240}>
-          <p className="mt-6 max-w-prose text-body-lg text-muted">{project.summary}</p>
-        </Reveal>
-
-        {project.status === "example" ? (
-          <Reveal delay={300}>
-            <p className="mt-6 max-w-prose rounded-md border border-dashed border-line-strong bg-surface px-4 py-3 font-mono text-caption text-muted">
-              Template project — content is illustrative structure, not a shipped case study. Real,
-              verified projects replace entries in src/data/projects.ts.
-            </p>
-          </Reveal>
-        ) : null}
-
-        <Reveal delay={320}>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            {project.liveUrl ? (
-              <Button href={project.liveUrl} target="_blank" rel="noopener noreferrer" size="lg">
-                Live demo <span aria-hidden="true">↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </Button>
-            ) : null}
-            {project.githubUrl ? (
-              <Button
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outline"
-                size="lg"
-              >
-                View on GitHub <span aria-hidden="true">↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </Button>
-            ) : null}
-            {!project.liveUrl && !project.githubUrl ? (
-              <p className="font-mono text-caption text-faint">
-                No public links yet — they appear here once the project ships.
-              </p>
-            ) : null}
-          </div>
-        </Reveal>
-      </Container>
-
-      <Container className="mt-12">
-        <Reveal delay={120}>
-          <ProjectVisual
-            media={
-              project.thumbnail ?? {
-                alt: project.title,
-                caption: `${project.title} — visual placeholder`,
-                pattern: project.pattern,
-              }
+    <div className="flex flex-col gap-6">
+      <Reveal variant="clip">
+        <ProjectVisual
+          parallax
+          media={
+            project.thumbnail ?? {
+              alt: project.title,
+              caption: `${project.title} — visual placeholder`,
+              pattern: project.pattern,
             }
-            label={project.title}
-            className="aspect-[16/8] w-full"
-          />
-        </Reveal>
-        <Reveal delay={180}>
-          <dl className="mt-8 grid gap-x-8 gap-y-6 border-y border-line py-7 sm:grid-cols-3">
-            {meta.map(([label, value]) => (
-              <div key={label} className="flex flex-col gap-1.5">
-                <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
-                  {label}
-                </dt>
-                <dd className="text-body font-medium text-foreground">{value}</dd>
-              </div>
-            ))}
-            <div className="flex flex-col gap-1.5 sm:col-span-3 lg:col-span-1">
+          }
+          label={project.title}
+          className="aspect-[16/10] w-full shadow-raised"
+        />
+      </Reveal>
+      <Reveal delay={120}>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border border-line bg-surface p-5 shadow-raised">
+          {meta.map(([label, value]) => (
+            <div key={label} className="flex flex-col gap-1.5">
               <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
-                Technologies
+                {label}
               </dt>
-              <dd>
-                <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
-                  {project.technologies.map((tech) => (
-                    <li key={tech}>
-                      <TechTagLink tech={tech} />
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+              <dd className="text-body font-medium text-foreground">{value}</dd>
             </div>
-          </dl>
-        </Reveal>
-      </Container>
-    </header>
+          ))}
+          <div className="col-span-2 flex flex-col gap-1.5">
+            <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+              Technologies
+            </dt>
+            <dd>
+              <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
+                {project.technologies.map((tech) => (
+                  <li key={tech}>
+                    <TechTagLink tech={tech} />
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </Reveal>
+    </div>
   );
 }
 
@@ -199,12 +206,92 @@ export function CaseStudyHero({ project }: { project: Project }) {
 /* Body sections (each renders only when its data exists)              */
 /* ------------------------------------------------------------------ */
 
-export function CaseStudyBody({ project }: { project: Project }) {
+/** Schematic architecture diagram: nodes stagger in, connectors draw once (CSS). */
+function ArchitectureDiagram({ project }: { project: Project }) {
+  const shortCategory = project.category === "AI / Machine Learning" ? "AI / ML" : project.category;
+  const splitLabel = (label: string): string[] => {
+    const words = label.split(" ");
+    if (words.join(" ").length <= 16) return [label];
+    const mid = Math.ceil(words.length / 2);
+    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+  };
+  const nodes = [
+    { label: shortCategory, x: 24 },
+    { label: "Implementation", x: 248 },
+    { label: "Outcome", x: 472 },
+  ];
+  return (
+    <figure className="mb-8">
+      <Reveal variant="fade" className="diagram-reveal">
+        <svg
+          viewBox="0 0 640 150"
+          role="img"
+          aria-label={`Schematic architecture diagram for ${project.title}: ${project.category} feeds implementation, which produces the outcome.`}
+          className="w-full rounded-lg border border-line bg-surface"
+        >
+          <path
+            d="M186 75 H232"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2"
+            className="arch-path"
+          />
+          <path
+            d="M410 75 H456"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2"
+            className="arch-path"
+          />
+          {nodes.map((node, i) => {
+            const lines = splitLabel(node.label);
+            return (
+              <g
+                key={node.label}
+                className={cn("arch-node", i === 1 && "arch-node-2", i === 2 && "arch-node-3")}
+                style={{ transformBox: "fill-box" }}
+              >
+                <rect
+                  x={node.x}
+                  y={42}
+                  width={162}
+                  height={66}
+                  rx={10}
+                  fill="var(--surface-raised)"
+                  stroke="var(--line-strong)"
+                />
+                <text
+                  x={node.x + 81}
+                  y={lines.length > 1 ? 72 : 80}
+                  textAnchor="middle"
+                  fontSize="14"
+                  fill="var(--foreground)"
+                  fontFamily="monospace"
+                >
+                  {lines.map((line, li) => (
+                    <tspan key={li} x={node.x + 81} dy={li === 0 ? 0 : 18}>
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </Reveal>
+      <figcaption className="mt-2.5 font-mono text-caption text-muted">
+        Schematic overview — replace with a project-specific diagram when one exists.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function CaseStudyBodyContent({ project }: { project: Project }) {
   let n = 0;
   const next = () => String(++n).padStart(2, "0");
 
   return (
-    <Container className="flex flex-col gap-20 py-20 lg:gap-28 lg:py-24">
+    <div className="flex flex-col gap-12 pt-10 lg:gap-16">
       {project.description.length > 0 ? (
         <CaseStudySection index={next()} title="Overview">
           <ProseList items={project.description} />
@@ -244,7 +331,24 @@ export function CaseStudyBody({ project }: { project: Project }) {
           title="Architecture"
           intro="The shape of the system, and the decisions that shaped it."
         >
-          <ProseList items={project.architecture} />
+          <ArchitectureDiagram project={project} />
+          <ProseList items={project.architecture.slice(0, 1)} />
+          {project.architecture.length > 1 ? (
+            <details className="group mt-6 max-w-prose">
+              <summary className="cursor-pointer font-mono text-label tracking-[0.14em] text-accent-strong uppercase transition-colors duration-(--motion-fast) hover:text-accent">
+                More architecture detail{" "}
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-(--motion-base) group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="mt-5">
+                <ProseList items={project.architecture.slice(1)} />
+              </div>
+            </details>
+          ) : null}
         </CaseStudySection>
       ) : null}
 
@@ -266,18 +370,21 @@ export function CaseStudyBody({ project }: { project: Project }) {
         >
           <div className="grid gap-6 sm:grid-cols-2">
             {project.screenshots.map((shot, i) => (
-              <figure key={`${shot.alt}-${i}`}>
-                <ProjectVisual
-                  media={shot}
-                  label={shot.caption ?? project.title}
-                  className="aspect-[16/10] w-full"
-                />
-                {shot.caption ? (
-                  <figcaption className="mt-2.5 font-mono text-caption text-muted">
-                    {shot.caption}
-                  </figcaption>
-                ) : null}
-              </figure>
+              <Reveal key={`${shot.alt}-${i}`} variant="clip" delay={i * 90}>
+                <figure>
+                  <ProjectVisual
+                    parallax
+                    media={shot}
+                    label={shot.caption ?? project.title}
+                    className="aspect-[16/10] w-full"
+                  />
+                  {shot.caption ? (
+                    <figcaption className="mt-2.5 font-mono text-caption text-muted">
+                      {shot.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              </Reveal>
             ))}
           </div>
         </CaseStudySection>
@@ -337,6 +444,15 @@ export function CaseStudyBody({ project }: { project: Project }) {
           <BulletList items={project.futureImprovements} />
         </CaseStudySection>
       ) : null}
+    </div>
+  );
+}
+
+/** Full-width wrapper (kept for standalone use; the dossier page uses BodyContent). */
+export function CaseStudyBody({ project }: { project: Project }) {
+  return (
+    <Container className="py-20 lg:py-24">
+      <CaseStudyBodyContent project={project} />
     </Container>
   );
 }
@@ -350,7 +466,7 @@ export function MlCaseStudy({ project }: { project: Project }) {
   const { ml } = project;
 
   return (
-    <Container className="flex flex-col gap-20 pb-4 lg:gap-28">
+    <Container className="flex flex-col gap-12 pb-4 lg:gap-16">
       <div className="rounded-xl border border-line bg-surface-sunken/60 p-6 sm:p-10 lg:p-12">
         <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">
           Machine-learning annex
@@ -359,7 +475,7 @@ export function MlCaseStudy({ project }: { project: Project }) {
           Data, model &amp; <em className="font-light text-accent-strong italic">evaluation.</em>
         </h2>
 
-        <div className="mt-12 flex flex-col gap-16">
+        <div className="mt-10 flex flex-col gap-12">
           {ml.datasets.length ? (
             <section aria-label="Datasets">
               <h3 className="font-display text-h3 font-medium">Datasets</h3>
@@ -439,18 +555,21 @@ export function MlCaseStudy({ project }: { project: Project }) {
               <h3 className="font-display text-h3 font-medium">Visualisations</h3>
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
                 {ml.visualisations.map((viz, i) => (
-                  <figure key={`${viz.alt}-${i}`}>
-                    <ProjectVisual
-                      media={viz}
-                      label={viz.caption ?? "Visualisation"}
-                      className="aspect-[16/10] w-full"
-                    />
-                    {viz.caption ? (
-                      <figcaption className="mt-2.5 font-mono text-caption text-muted">
-                        {viz.caption}
-                      </figcaption>
-                    ) : null}
-                  </figure>
+                  <Reveal key={`${viz.alt}-${i}`} variant="clip" delay={i * 90}>
+                    <figure>
+                      <ProjectVisual
+                        parallax
+                        media={viz}
+                        label={viz.caption ?? "Visualisation"}
+                        className="aspect-[16/10] w-full"
+                      />
+                      {viz.caption ? (
+                        <figcaption className="mt-2.5 font-mono text-caption text-muted">
+                          {viz.caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  </Reveal>
                 ))}
               </div>
             </section>
@@ -471,6 +590,58 @@ export function MlCaseStudy({ project }: { project: Project }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Previous / next project navigation                                  */
+/* ------------------------------------------------------------------ */
+
+export function ProjectPrevNext({ project }: { project: Project }) {
+  const { prev, next } = getProjectNeighbors(project);
+  if (!prev && !next) return null;
+
+  const linkClasses =
+    "group flex min-h-11 flex-col gap-1.5 rounded-lg border border-line bg-surface p-5 transition-[border-color,background-color,transform] duration-(--motion-base) ease-(--ease-standard) hover:border-line-strong hover:shadow-raised";
+
+  return (
+    <nav aria-label="More case studies" className="grid gap-4 pt-4 sm:grid-cols-2">
+      {prev ? (
+        <a href={`/projects/${prev.slug}`} className={cn(linkClasses, "hover:-translate-y-0.5")}>
+          <span className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+            <span
+              aria-hidden="true"
+              className="mr-1 inline-block transition-transform duration-(--motion-fast) group-hover:-translate-x-1"
+            >
+              ←
+            </span>
+            Previous project
+          </span>
+          <span className="font-display text-h3 font-medium text-foreground">{prev.title}</span>
+          <span className="text-small text-muted">{prev.category}</span>
+        </a>
+      ) : (
+        <span aria-hidden="true" />
+      )}
+      {next ? (
+        <a
+          href={`/projects/${next.slug}`}
+          className={cn(linkClasses, "text-right hover:-translate-y-0.5")}
+        >
+          <span className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+            Next project
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block transition-transform duration-(--motion-fast) group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </span>
+          <span className="font-display text-h3 font-medium text-foreground">{next.title}</span>
+          <span className="text-small text-muted">{next.category}</span>
+        </a>
+      ) : null}
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Related projects                                                    */
 /* ------------------------------------------------------------------ */
 
@@ -478,7 +649,7 @@ export function RelatedProjects({ related }: { related: Project[] }) {
   if (related.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-heading" className="py-20 lg:py-28">
+    <section aria-labelledby="related-heading" className="py-16 lg:py-20">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="related-heading" className="font-display text-h2 font-medium text-foreground">
@@ -490,7 +661,11 @@ export function RelatedProjects({ related }: { related: Project[] }) {
           {related.map((project, i) => (
             <li key={project.slug}>
               <Reveal delay={i * 90} className="h-full">
-                <ProjectCard project={project} className="h-full" />
+                <TiltCard className="h-full">
+                  <SpotlightCard className="h-full rounded-lg">
+                    <ProjectCard project={project} className="h-full" />
+                  </SpotlightCard>
+                </TiltCard>
               </Reveal>
             </li>
           ))}

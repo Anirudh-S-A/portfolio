@@ -8,6 +8,38 @@ Architecture decisions for this portfolio, with rationale. Add new decisions at 
 - **Visual distinctiveness:** paired composition changes (hero collage + kinetic type, skills/explorer bento mixes, sticky experience rail, sticky case-study visual rail) land _with_ their motion phases (9–11) to break the repeated heading→fade→cards rhythm — motion alone was judged insufficient.
 - **Gates:** per-section interaction matrix (trigger/behaviour/mobile/reduced-motion/perf), bundle budget ≤20 kB gzip/route delta, keyboard/touch parity, reduced-motion as a designed rendering. Phase 12 re-decides the Motion dependency with measurements before it lands.
 
+## 2026-12-30 — Motion architecture decisions locked (owner approval)
+
+- **Hybrid engine approved:** CSS/WAAPI token core; Motion for React (`motion` v15) selectively for orchestration (hero sequencing, presence, springs), lazy-loaded, measurement gate at Phase 12 before the dependency lands.
+- **Garnish in scope as experiments:** magnetic buttons / cursor glow evaluated in Phase 13 (desktop-only, droppable).
+- **Recompositions approved:** bento skills/explorer mixes and sticky rails (experience, case-study visuals) land with Phases 10–12 alongside motion, per `docs/MOTION_ARCHITECTURE.md` §12. No animation code implemented yet — phases start on explicit go-ahead.
+
+## 2026-12-30 — Phase 9 motion foundations implemented
+
+- Tokens extended (`--motion-instant/slower`, `--ease-spring-soft`, `--rise-sm/md/lg`); `staggerDelay` aligned to 80ms/480ms. Hooks extracted: `useInView` (shared by `Reveal`), `usePrefersReducedMotion`, `usePointerFine`, `useScrolledPast`.
+- `Reveal` gained variants (fade, slide-left, scale, clip via `data-variant`); `StaggerGroup` (display:contents) + `StaggerItem` replace hand-passed delays at hero call sites.
+- Hero recomposed: word-mask kinetic headline (CSS animation, `aria-label` carries the sentence, spans `aria-hidden`; hidden start gated behind `html.js` so no-JS/reduced-motion render static text), outlined "01" numeral layer, collaged specimen card with offset frame + coordinates strip.
+- Verified: 47 logic checks (incl. token/stagger), lint/tsc/build pass; screenshots 320/768/1440/1920 clean (no-JS settled states inspected; JS captures show choreography start state due to screenshot timing). No dependency added.
+
+## 2026-12-30 — Reference-site techniques adopted (me-wi-site analysis)
+
+- **Reference decoded** (served bundles/CSS): Next.js + **Lenis** smooth scroll, Framer Motion `useScroll` for a pinned horizontal work track, CSS hero cascade, sticky stack-gauge skills, scroll-lit path timeline, ghost numerals, ground-sheet section tones, native `<dialog>` mobile menu, Sonner-style toasts, intro loader gate.
+- **Adopted:** Lenis (native-scroll based, reduced-motion off, `data-lenis-prevent` on nested scrollers, anchor routing with header offset); pinned horizontal featured-work track (desktop) with static-column fallbacks for mobile/reduced-motion/no-JS (`html:not(.js)` CSS); sticky stacking skill panels; brief JS-only intro loader (≤~1.1s, progress tied to window load, skipped for reduced-motion/no-JS); larger italic ghost numerals; ground-sheet bands on Skills/Writing.
+- **Not adopted:** pixel-cat mascot (brand-specific), Motion for React (gate from Phase 12 stands — CSS/WAAPI covered the track/stacking scrub), reference-style full-page loader gating (ours caps at ~1.1s and never renders without JS).
+
+## 2026-12-30 — Scroll-scrub pass (owner feedback: page felt statically complete)
+
+- **Root cause found:** `useInView`'s 2.5s timed fallback revealed _every_ below-fold element ~2.5s after page load, silently defeating scroll reveals for anyone scrolling slowly. Fallback removed — IO-only reveals (legacy browsers get a rect-check on scroll); JS-disabled/reduced-motion rendering unchanged.
+- **Added continuous scroll-scrubbed motion** (`src/components/interactions/scroll-scrub.tsx`): heading hairlines draw as headings enter, project/case visuals drift inside their frames via `ProjectVisual parallax`, ghost section words (WORK/RECORD) drift horizontally (`Parallax axis="x"`), hero numeral parallax. All rAF-throttled transform writes; disabled under reduced-motion.
+- Reveal travel increased to `--rise-lg` (24px) for a more perceptible entrance.
+
+## 2026-12-30 — Phases 10–13 implemented; Motion library gate resolved (not adopted)
+
+- **Phase 10:** `TiltCard` + `SpotlightCard` (pointer-fine gated, CSS-var highlight), expandable quick-facts on project cards, featured animated-border beam (conic `@property` sweep, hover/focus only), skills bento + explorer first-card bento span.
+- **Phase 11:** experience timeline with scroll-progress rail fill (scaleY, rAF), sticky period labels (desktop), entry dot activation + slide-left reveals; About monogram watermark parallax; `BackToTop` on `useScrolledPast`.
+- **Phase 12:** case-study dossier layout — sticky visual/meta rail beside the text column (stacked on mobile), screenshot/visualisation clip-reveals, SVG architecture diagram with CSS stroke-draw, native `<details>` progressive disclosure, prev/next project navigation. **Library gate: Motion for React NOT adopted** — CSS/WAAPI covered every need; home initial JS 629→636 KiB raw across Phases 9–13 (+~7 KiB, no dependency). Revisit only on demonstrated need.
+- **Phase 13:** magnetic hero CTA + cursor glow (both fine-pointer/≥1024px-or-desktop gated, reduced-motion off, droppable); tooltips on icon controls (visual-only, triggers keep aria-labels). Page transitions evaluated and deferred (support/flag maturity).
+
 ## 2026-12-30 — Functional integrations (Sprint 6)
 
 - **Contact form:** shared validation (`src/lib/contact.ts`, used by both client form and `POST /api/contact`), honeypot trap, per-IP in-memory rate limit (5/10 min; per-instance on serverless — documented caveat), and configuration-driven delivery via `CONTACT_WEBHOOK_URL` (any HTTPS JSON endpoint; unset ⇒ validated-and-accepted with `delivered:false`, which the UI states honestly rather than claiming a send). No vendor SDK, no secrets in code; env names only in `.env.example`.

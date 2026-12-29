@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Magnetic } from "@/components/interactions/magnetic";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,7 +36,11 @@ const colourTokens: Array<[string, string]> = [
 const motionTokens: Array<[string, string]> = [
   ["--motion-fast", "160ms · hover, presses"],
   ["--motion-base", "260ms · theme, cards"],
+  ["--motion-instant", "120ms · press & toggles"],
   ["--motion-slow", "560ms · entrances"],
+  ["--motion-slower", "900ms · clip reveals, kinetic type"],
+  ["Kinetic type", "word-mask rise · hero headline (aria-label carries text)"],
+  ["Stagger", "80ms step · 480ms cap · StaggerGroup/Item"],
   ["--ease-standard", "cubic-bezier(.22, 1, .36, 1)"],
   ["--ease-emphasized", "cubic-bezier(.16, 1, .3, 1)"],
   ["Reveal", "IntersectionObserver fade/rise, 2.5s safety fallback"],
@@ -171,6 +177,23 @@ export default function StyleGuidePage() {
               <Button href="/style-guide#cards" variant="outline">
                 Anchor button →
               </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-6">
+              <Magnetic>
+                <Button size="lg">Magnetic (desktop hover)</Button>
+              </Magnetic>
+              <div className="w-56">
+                <TiltCard>
+                  <div className="rounded-lg border border-line bg-surface-raised p-5 shadow-raised">
+                    <p className="font-mono text-caption tracking-[0.14em] text-accent-strong uppercase">
+                      TiltCard
+                    </p>
+                    <p className="mt-1.5 text-small text-muted">
+                      Hover (fine pointer) — static on touch/reduced-motion.
+                    </p>
+                  </div>
+                </TiltCard>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <TextLink href="/style-guide">An inline text link</TextLink>

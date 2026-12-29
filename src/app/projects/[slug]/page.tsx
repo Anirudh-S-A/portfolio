@@ -3,11 +3,16 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import {
-  CaseStudyBody,
+  CaseStudyBodyContent,
   CaseStudyHero,
+  CaseStudyRail,
   MlCaseStudy,
+  ProjectPrevNext,
   RelatedProjects,
 } from "@/components/projects/case-study";
+import { Container } from "@/components/ui/container";
+import { ArrowLink } from "@/components/ui/link";
+import { Reveal } from "@/components/ui/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getProjectBySlug, getRelatedProjects, projects } from "@/data/projects";
 import { absoluteUrl } from "@/lib/site";
@@ -60,9 +65,31 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       <SiteHeader />
       <main id="main-content">
         <article>
-          <CaseStudyHero project={project} />
-          <CaseStudyBody project={project} />
-          <MlCaseStudy project={project} />
+          <Container className="pt-10 lg:pt-16">
+            <Reveal>
+              <ArrowLink href="/projects">All projects</ArrowLink>
+            </Reveal>
+            {/* Dossier layout: DOM order header → rail → body gives the right
+                mobile reading order (title, visual, then case text); on desktop
+                the rail is placed in column 1 spanning rows and sticks. */}
+            <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
+                <CaseStudyHero project={project} />
+              </div>
+              <aside className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                <div className="lg:sticky lg:top-24">
+                  <CaseStudyRail project={project} />
+                </div>
+              </aside>
+              <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2">
+                <CaseStudyBodyContent project={project} />
+                <ProjectPrevNext project={project} />
+              </div>
+            </div>
+          </Container>
+          <div className="mt-16 lg:mt-20">
+            <MlCaseStudy project={project} />
+          </div>
           <RelatedProjects related={related} />
         </article>
       </main>

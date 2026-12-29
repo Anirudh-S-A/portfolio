@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
@@ -12,8 +15,10 @@ const MAX_VISIBLE_TECH = 3;
  * links to the case study and external links sit in the footer.
  */
 export function ProjectCard({ project, className }: { project: Project; className?: string }) {
+  const [expanded, setExpanded] = useState(false);
   const visibleTech = project.technologies.slice(0, MAX_VISIBLE_TECH);
   const extraTech = project.technologies.length - visibleTech.length;
+  const factsId = `project-facts-${project.slug}`;
 
   return (
     <article
@@ -73,7 +78,57 @@ export function ProjectCard({ project, className }: { project: Project; classNam
           ) : null}
         </ul>
 
+        {/* Expandable quick facts (keyboard-operable, touch-friendly) */}
+        <div
+          id={factsId}
+          className={cn(
+            "grid transition-[grid-template-rows] duration-(--motion-base) ease-(--ease-standard)",
+            expanded ? "[grid-template-rows:1fr]" : "[grid-template-rows:0fr]",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-4 text-small">
+              <div>
+                <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+                  Role
+                </dt>
+                <dd className="mt-1 text-foreground">{project.role}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+                  Category
+                </dt>
+                <dd className="mt-1 text-foreground">{project.category}</dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="font-mono text-label tracking-[0.14em] text-faint uppercase">
+                  Stack
+                </dt>
+                <dd className="mt-1 text-foreground">{project.technologies.join(" · ")}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={factsId}
+            onClick={() => setExpanded((value) => !value)}
+            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-label tracking-[0.14em] text-muted uppercase transition-colors duration-(--motion-fast) hover:text-accent-strong"
+          >
+            Quick facts
+            <span
+              aria-hidden="true"
+              className={cn(
+                "inline-block transition-transform duration-(--motion-base) ease-(--ease-spring-soft)",
+                expanded && "rotate-45",
+              )}
+            >
+              +
+            </span>
+          </button>
           <a
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 font-medium text-accent-strong underline decoration-accent/40 underline-offset-4 transition-colors duration-(--motion-fast) hover:text-accent hover:decoration-accent"

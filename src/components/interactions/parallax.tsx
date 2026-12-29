@@ -11,9 +11,14 @@ import { prefersReducedMotion } from "@/lib/motion";
  */
 export function Parallax({
   factor = 0.05,
+  axis = "y",
+  className,
   children,
 }: {
   factor?: number;
+  /** "x" drifts horizontally as vertical scroll moves the element through the viewport (ghost words, motifs). */
+  axis?: "x" | "y";
+  className?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,7 +32,10 @@ export function Parallax({
     const update = () => {
       const rect = el.getBoundingClientRect();
       const centreOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
-      el.style.transform = `translateY(${(-centreOffset * factor).toFixed(1)}px)`;
+      el.style.transform =
+        axis === "x"
+          ? `translateX(${(-centreOffset * factor).toFixed(1)}px)`
+          : `translateY(${(-centreOffset * factor).toFixed(1)}px)`;
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -42,7 +50,11 @@ export function Parallax({
       window.removeEventListener("resize", onScroll);
       el.style.transform = "";
     };
-  }, [factor]);
+  }, [factor, axis]);
 
-  return <div ref={ref}>{children}</div>;
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
 }

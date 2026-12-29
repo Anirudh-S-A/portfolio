@@ -20,6 +20,7 @@ export function FeaturedProjects({ featured }: { featured: Project[] }) {
           <Reveal key={project.slug}>
             <article className="group grid items-center gap-8 border-t border-line py-12 first:border-t-0 lg:grid-cols-12 lg:gap-12">
               <ProjectVisual
+                parallax
                 media={
                   project.thumbnail ?? {
                     alt: project.title,
@@ -30,7 +31,7 @@ export function FeaturedProjects({ featured }: { featured: Project[] }) {
                 label={project.title}
                 indexLabel={numeral}
                 className={cn(
-                  "aspect-[16/9] w-full transition-[border-color,box-shadow] duration-(--motion-base) group-hover:border-line-strong group-hover:shadow-raised lg:col-span-6",
+                  "animated-border aspect-[16/9] w-full transition-[border-color,box-shadow] duration-(--motion-base) group-hover:border-line-strong group-hover:shadow-raised lg:col-span-6",
                   flipped && "lg:order-2",
                 )}
               />

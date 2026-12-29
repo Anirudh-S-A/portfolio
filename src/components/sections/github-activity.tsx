@@ -83,7 +83,7 @@ export async function GitHubActivity() {
 
         <Reveal delay={100}>
           {data?.configured === false ? (
-            <div className="mt-12 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+            <div className="mt-12 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-8 text-center">
               <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">
                 GitHub integration not configured
               </p>
@@ -95,7 +95,7 @@ export async function GitHubActivity() {
               </p>
             </div>
           ) : data === null || data.profile === null ? (
-            <div className="mt-12 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+            <div className="mt-12 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-8 text-center">
               <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">
                 GitHub unavailable right now
               </p>

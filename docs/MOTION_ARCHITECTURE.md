@@ -1,9 +1,13 @@
 # Motion & Interaction Architecture (Interactive Motion-First Portfolio)
 
-Status: **approved direction, implementation not started.** This document is the plan required
-before any animation work. It supersedes the ad-hoc motion notes in `AGENTS.md`/`DECISIONS.md`
-where they conflict. No code in this sprint implements animation; phases below are future work,
-each gated by its own review.
+Status: **approved direction; Phases 9–13 implemented (2026-12-30).**
+This document is the plan required before any animation work. It supersedes the ad-hoc motion
+notes in `AGENTS.md`/`DECISIONS.md` where they conflict. Phase 9 delivered: extended tokens
+(`--motion-instant/slower`, `--ease-spring-soft/out-expo`, `--rise-*`), shared hooks
+(`useInView`, `usePrefersReducedMotion`, `usePointerFine`, `useScrolledPast`), `Reveal`
+variants (fade/slide-left/scale/clip), `StaggerGroup`/`StaggerItem`, kinetic word-mask hero
+type (hidden start gated behind `html.js`), and the hero recomposition (outlined index
+numeral, collaged specimen card with coordinates strip). No animation library installed.
 
 ---
 
@@ -202,6 +206,17 @@ Motion alone won't fix "template-like". Paired composition changes (detailed per
 
 ### Phase 13 — Garnish evaluation (each independently droppable)
 
+> Implemented 2026-12-30 (all phases): Magnetic hero CTA + cursor glow shipped gated
+> (fine-pointer, ≥1024px, reduced-motion off); tooltips on icon controls; page transitions
+> evaluated and **not** shipped (View Transitions browser support + Next experimental flag
+> risk outweigh benefit today — re-evaluate when support broadens). Phase 12 gate outcome:
+> **Motion for React not adopted** — sticky rail (CSS), disclosures (native `<details>`),
+> diagram draw (CSS), and clip reveals covered the needs; home initial JS grew only
+> ~7 KiB raw (629→636 KiB) across Phases 9–13 with zero dependency. Revisit only if a
+> future interaction demonstrably needs springs/shared-layout that CSS cannot do well.
+
+### Phase 13 — Garnish evaluation (each independently droppable)
+
 - Magnetic buttons (desktop CTAs only), cursor glow, tooltips on icon-only controls,
   View Transitions page transitions (support-gated), palette/menu presence via Motion if adopted.
 - Acceptance: each ships only with before/after bundle + interaction check; anything that
@@ -231,11 +246,19 @@ Motion alone won't fix "template-like". Paired composition changes (detailed per
 6. Distinct compositions (§8) land with their motion phase — no section keeps the
    identical heading→fade→cards rhythm by the end of Phase 11.
 
-## 12. Open decisions for approval
+## 12. Decisions (resolved 2026-12-30)
 
-1. **Motion for React adoption gate** — approve the hybrid now, with the Phase-12 checkpoint
-   before the dependency is actually added? (Recommended: yes.)
-2. **Cursor glow / magnetic buttons** — include in Phase 13 scope, or drop entirely to keep
-   the experience utilitarian-premium rather than playful?
-3. **Bento recomposition of skills/explorer** — approve layout changes in Phases 10–11, or
-   keep current grids and differentiate motion only?
+All three open decisions were approved as recommended by the project owner on 2026-12-30:
+
+1. **Hybrid engine — approved.** CSS/WAAPI core now; Motion for React (`motion` package)
+   introduced selectively where orchestration needs it, lazy-loaded, with a measurement
+   checkpoint at Phase 12 before the dependency lands.
+2. **Cursor glow / magnetic buttons — Phase 13 experiments.** Kept in scope as droppable,
+   desktop-only garnish; each ships only if it passes its budget/interaction checks.
+3. **Layout recompositions — approved.** Bento skills/explorer mixes and sticky rails
+   (experience timeline, case-study visual rail) land with their motion phases (10–12) to
+   break the repeated heading→fade→cards rhythm, alongside motion differentiation.
+
+Implementation remains gated: no animation code lands until a phase is explicitly started.
+Each phase updates this document's per-section matrix (§7) in the same change if behaviour
+deviates from the plan.

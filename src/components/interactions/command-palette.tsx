@@ -216,6 +216,7 @@ export function CommandPalette() {
         {results.length > 0 ? (
           <ul
             ref={listRef}
+            data-lenis-prevent
             id="command-palette-list"
             role="listbox"
             aria-label="Commands"
@@ -290,16 +291,26 @@ export function CommandPaletteTrigger() {
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT))}
       aria-label={`Open command palette (${isMac ? "Command" : "Control"} + K)`}
       className={cn(
-        "hidden h-10 items-center gap-2.5 rounded-full border border-line-strong bg-surface px-3.5",
-        "font-mono text-label tracking-[0.14em] text-muted uppercase shadow-raised",
-        "transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-raised hover:text-foreground active:translate-y-px md:inline-flex",
+        "hidden h-11 items-center gap-2 rounded-full px-3 text-muted",
+        "transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-sunken hover:text-foreground active:scale-90 md:inline-flex",
       )}
     >
-      <span aria-hidden="true">⌘</span>
-      <span aria-hidden="true">Search</span>
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
       <kbd
         aria-hidden="true"
-        className="rounded border border-line-strong bg-surface-sunken px-1.5 py-0.5 text-caption text-faint normal-case"
+        className="hidden rounded border border-line-strong bg-surface-sunken px-1.5 py-0.5 font-mono text-caption whitespace-nowrap text-faint normal-case 2xl:inline-block"
       >
         {isMac ? "⌘K" : "Ctrl K"}
       </kbd>

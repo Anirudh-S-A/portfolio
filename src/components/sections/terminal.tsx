@@ -121,10 +121,11 @@ export function Terminal() {
 
             <div
               ref={scrollRef}
+              data-lenis-prevent
               role="log"
               aria-live="polite"
               aria-label="Terminal output"
-              className="h-72 overflow-y-auto scroll-smooth px-5 py-4 font-mono text-small leading-relaxed sm:text-[0.8125rem]"
+              className="h-60 overflow-y-auto scroll-smooth px-5 py-4 font-mono text-small leading-relaxed sm:text-[0.8125rem]"
             >
               {lines.map((line, i) =>
                 line.kind === "input" ? (

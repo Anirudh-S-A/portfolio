@@ -302,6 +302,19 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/** Previous/next neighbours in data order (wraps around); nulls when alone. */
+export function getProjectNeighbors(project: Project): {
+  prev: Project | null;
+  next: Project | null;
+} {
+  if (projects.length < 2) return { prev: null, next: null };
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  if (index === -1) return { prev: null, next: null };
+  const prev = projects[(index - 1 + projects.length) % projects.length] ?? null;
+  const next = projects[(index + 1) % projects.length] ?? null;
+  return { prev, next };
+}
+
 /**
  * Related projects: same category first, then the rest, newest first —
  * excluding the project itself. Capped at `limit`.

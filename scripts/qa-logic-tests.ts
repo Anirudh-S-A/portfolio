@@ -18,8 +18,15 @@ import { filterProjects } from "../src/lib/project-filter.ts";
 import { createRateLimiter } from "../src/lib/rate-limit.ts";
 import { downloadResume, RESUME_PATH } from "../src/lib/resume.ts";
 import { runTerminalCommand } from "../src/lib/terminal-commands.ts";
+import {
+  motion,
+  staggerDelay,
+  prefersReducedMotion,
+  clamp01,
+  pinnedScrollProgress,
+} from "../src/lib/motion.ts";
 import { readingTimeMinutes, listArticles, getRelatedArticles } from "../src/lib/writing.ts";
-import { projects, getRelatedProjects } from "../src/data/projects.ts";
+import { projects, getProjectNeighbors, getRelatedProjects } from "../src/data/projects.ts";
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -158,6 +165,15 @@ check(
   projects[1] ? related.every((p) => p.slug !== projects[1]!.slug) : false,
 );
 check("projects: slugs unique", new Set(projects.map((p) => p.slug)).size === projects.length);
+{
+  const first = projects[0]!;
+  const last = projects[projects.length - 1]!;
+  const aroundFirst = getProjectNeighbors(first);
+  check("projects: neighbors wrap prev", aroundFirst.prev?.slug === last.slug);
+  check("projects: neighbors next", aroundFirst.next?.slug === projects[1]?.slug);
+  const aroundLast = getProjectNeighbors(last);
+  check("projects: neighbors wrap next", aroundLast.next?.slug === first.slug);
+}
 
 /* Writing helpers */
 check("writing: reading time min 1", readingTimeMinutes("") === 1);
@@ -173,5 +189,20 @@ check(
   articles.length < 2 ||
     getRelatedArticles(articles[0]!).every((a) => a.slug !== articles[0]!.slug),
 );
+
+/* Motion tokens & stagger (Phase 9) */
+check("motion: instant token", motion.duration.instant === "var(--motion-instant)");
+check("motion: slower token", motion.duration.slower === "var(--motion-slower)");
+check("motion: spring easing token", motion.easing.springSoft === "var(--ease-spring-soft)");
+check("motion: rise tokens", motion.rise.md === "var(--rise-md)");
+check("motion: stagger step 80ms", staggerDelay(2) === 160);
+check("motion: stagger cap 480ms", staggerDelay(10) === 480);
+check("motion: stagger negative index clamped", staggerDelay(-3) === 0);
+check("motion: reduced-motion helper safe without window", prefersReducedMotion() === false);
+check("motion: clamp01 bounds", clamp01(-1) === 0 && clamp01(2) === 1 && clamp01(0.5) === 0.5);
+check("motion: pinned progress start", pinnedScrollProgress(0, 3000, 1000) === 0);
+check("motion: pinned progress mid", pinnedScrollProgress(-1000, 3000, 1000) === 0.5);
+check("motion: pinned progress end", pinnedScrollProgress(-2000, 3000, 1000) === 1);
+check("motion: pinned progress short section", pinnedScrollProgress(-100, 800, 1000) === 0);
 
 console.log(`\nAll ${passed} QA logic checks passed.`);

@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { projectCategories, projectTechnologies, type Project } from "@/data/projects";
 import { filterProjects, type ProjectSort } from "@/lib/project-filter";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { cn } from "@/lib/cn";
 import { ProjectCard } from "./project-card";
 
@@ -201,9 +203,13 @@ export function ProjectExplorer({
       {results.length > 0 ? (
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Project results">
           {results.map((project, i) => (
-            <li key={project.slug}>
+            <li key={project.slug} className={cn(i === 0 && results.length > 1 && "lg:col-span-2")}>
               <Reveal delay={Math.min(i, 5) * 70} className="h-full">
-                <ProjectCard project={project} className="h-full" />
+                <TiltCard className="h-full">
+                  <SpotlightCard className="h-full rounded-lg">
+                    <ProjectCard project={project} className="h-full" />
+                  </SpotlightCard>
+                </TiltCard>
               </Reveal>
             </li>
           ))}

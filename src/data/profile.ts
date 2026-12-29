@@ -23,6 +23,9 @@ export type Profile = {
   email: string;
   /** Public GitHub username for the activity section. Placeholder until set. */
   githubUsername: string;
+  /** Portrait photo under public/ (hero specimen card, About, OG image). */
+  photo: string;
+  photoAlt: string;
   status: string;
   hero: {
     eyebrow: string;
@@ -50,13 +53,15 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "Your Name",
-  initials: "YN",
-  role: "[Role — e.g. Software Engineer]",
-  location: "[City, Country]",
+  name: "Anirudh S A",
+  initials: "ASA",
+  role: "[Role — Associate Software Engineer]",
+  location: "[Bengalure, India]",
   email: "hello@yourname.dev",
-  githubUsername: "your-username",
-  status: "[Current status — e.g. Open to opportunities]",
+  githubUsername: "Anirudh-S-A",
+  photo: "/me.jpeg",
+  photoAlt: "Portrait of Anirudh in profile, looking out over the sea",
+  status: "[Current status — Open to opportunities]",
   hero: {
     eyebrow: "Portfolio · Index of work and notes",
     headlineLead: "Building",
@@ -107,7 +112,7 @@ export const profile: Profile = {
     body: "Have a role, a project, or a problem worth solving? The fastest route is email — write like a human, and expect a human reply. (Replace the address in src/data/profile.ts with your real inbox.)",
   },
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username", note: "opens in a new tab" },
+    { label: "GitHub", href: "https://github.com/Anirudh-S-A", note: "opens in a new tab" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/your-username",
