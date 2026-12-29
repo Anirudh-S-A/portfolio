@@ -1,12 +1,38 @@
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
+import { Experience } from "@/components/sections/experience";
+import { Hero } from "@/components/sections/hero";
+import { Introduction } from "@/components/sections/introduction";
+import { Learning } from "@/components/sections/learning";
+import { Projects } from "@/components/sections/projects";
+import { Skills } from "@/components/sections/skills";
+import { Terminal } from "@/components/sections/terminal";
+import { Writing } from "@/components/sections/writing";
+import { Divider } from "@/components/ui/divider";
+import { Container } from "@/components/ui/container";
+
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-start justify-center gap-4 px-6 py-24">
-      <p className="text-sm tracking-wide text-neutral-500 uppercase">Sprint 1 — Foundation</p>
-      <h1 className="text-4xl font-semibold tracking-tight">Portfolio foundation is ready.</h1>
-      <p className="max-w-prose text-neutral-600 dark:text-neutral-400">
-        Next.js, React, TypeScript, and Tailwind CSS are configured. Portfolio sections will be
-        built in subsequent sprints.
-      </p>
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Introduction />
+        <Projects />
+        <Skills />
+        <Experience />
+        <About />
+        <Learning />
+        <Writing />
+        <Terminal />
+        <Container>
+          <Divider label="One more thing" />
+        </Container>
+        <Contact />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

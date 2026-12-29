@@ -1,0 +1,286 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useTheme } from "@/components/theme/theme-provider";
+import {
+  OPEN_PALETTE_EVENT,
+  filterPaletteCommands,
+  type PaletteCommandId,
+} from "@/lib/command-commands";
+import { cn } from "@/lib/cn";
+import { useToast } from "./toast";
+
+const destinations: Record<string, string> = {
+  home: "/",
+  about: "/#about",
+  projects: "/projects",
+  experience: "/#experience",
+  skills: "/#skills",
+  writing: "/#writing",
+  contact: "/#contact",
+};
+
+/**
+ * Command palette (Ctrl/Cmd + K, or the header search button).
+ * Accessible combobox pattern: labelled input, listbox options,
+ * arrow-key navigation with aria-activedescendant, Enter to run,
+ * Escape to close, focus restored to the element that opened it.
+ */
+export function CommandPalette() {
+  const router = useRouter();
+  const { toggleTheme } = useTheme();
+  const { toast } = useToast();
+
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocusRef = useRef<Element | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const results = useMemo(() => filterPaletteCommands(query), [query]);
+
+  const closePalette = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    setActiveIndex(0);
+    const target = returnFocusRef.current;
+    if (target instanceof HTMLElement) target.focus();
+  }, []);
+
+  const openPalette = useCallback(() => {
+    returnFocusRef.current = document.activeElement;
+    setOpen(true);
+  }, []);
+
+  // Global shortcut + header-trigger event.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((current) => {
+          if (!current) returnFocusRef.current = document.activeElement;
+          return !current;
+        });
+        if (open) {
+          setQuery("");
+          setActiveIndex(0);
+        }
+      }
+    };
+    const onOpenEvent = () => openPalette();
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_PALETTE_EVENT, onOpenEvent);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_PALETTE_EVENT, onOpenEvent);
+    };
+  }, [open, openPalette]);
+
+  // Focus the input when opened; scroll the active option into view.
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, open]);
+
+  const runCommand = useCallback(
+    (id: PaletteCommandId) => {
+      closePalette();
+      if (id === "theme") {
+        toggleTheme();
+        toast("Theme switched", "The palette command flipped light/dark — your choice is saved.");
+        return;
+      }
+      if (id === "resume") {
+        const anchor = document.createElement("a");
+        anchor.href = "/resume.pdf";
+        anchor.download = "resume.pdf";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        toast(
+          "Résumé download started",
+          "resume.pdf — placeholder until a real file replaces it in public/.",
+        );
+        return;
+      }
+      const href = destinations[id];
+      if (href) router.push(href);
+    },
+    [closePalette, router, toggleTheme, toast],
+  );
+
+  if (!open) return null;
+
+  const onInputKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePalette();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((i) => (results.length ? (i + 1) % results.length : 0));
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((i) => (results.length ? (i - 1 + results.length) % results.length : 0));
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const command = results[activeIndex];
+      if (command) runCommand(command.id);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[10vh] pb-4"
+      role="presentation"
+    >
+      <button
+        type="button"
+        aria-label="Close command palette"
+        className="absolute inset-0 cursor-default bg-[color-mix(in_srgb,var(--foreground)_45%,transparent)] backdrop-blur-[2px]"
+        onClick={closePalette}
+        tabIndex={-1}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="animate-enter relative w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-surface shadow-overlay"
+      >
+        <div className="flex items-center gap-3 border-b border-line px-5">
+          <span aria-hidden="true" className="font-mono text-accent-strong">
+            ⌘
+          </span>
+          <label htmlFor="command-palette-input" className="sr-only">
+            Search commands
+          </label>
+          <input
+            ref={inputRef}
+            id="command-palette-input"
+            type="text"
+            role="combobox"
+            aria-expanded={results.length > 0}
+            aria-controls="command-palette-list"
+            aria-activedescendant={
+              results.length > 0 ? `palette-option-${results[activeIndex]?.id}` : undefined
+            }
+            aria-autocomplete="list"
+            autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
+            onKeyDown={onInputKeyDown}
+            placeholder="Type a command — try “theme” or “resume”…"
+            className="h-14 w-full bg-transparent text-body-lg text-foreground outline-none placeholder:text-faint"
+          />
+          <kbd
+            aria-hidden="true"
+            className="hidden shrink-0 rounded border border-line-strong bg-surface-sunken px-2 py-0.5 font-mono text-caption text-muted sm:block"
+          >
+            ESC
+          </kbd>
+        </div>
+
+        {results.length > 0 ? (
+          <ul
+            ref={listRef}
+            id="command-palette-list"
+            role="listbox"
+            aria-label="Commands"
+            className="max-h-[50vh] overflow-y-auto p-2"
+          >
+            {results.map((command, index) => (
+              <li
+                key={command.id}
+                id={`palette-option-${command.id}`}
+                data-index={index}
+                role="option"
+                aria-selected={index === activeIndex}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => runCommand(command.id)}
+                className={cn(
+                  "flex cursor-default items-center justify-between gap-4 rounded-md px-3.5 py-3",
+                  index === activeIndex ? "bg-accent-subtle" : "bg-transparent",
+                )}
+              >
+                <span className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "font-mono text-caption",
+                      index === activeIndex ? "text-accent-strong" : "text-faint",
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-body font-medium text-foreground">{command.label}</span>
+                </span>
+                <span className="font-mono text-caption text-faint">{command.hint}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="px-5 py-8 text-center text-body text-muted" role="status">
+            No commands match “{query}”. Try “projects”, “theme”, or “resume”.
+          </p>
+        )}
+
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line px-5 py-3 font-mono text-caption text-faint">
+          <span>
+            <kbd aria-label="Arrow down">↑↓</kbd> navigate
+          </span>
+          <span>
+            <kbd aria-label="Enter">↵</kbd> run
+          </span>
+          <span>
+            <kbd aria-label="Escape">esc</kbd> close
+          </span>
+          <span className="ml-auto hidden sm:inline">Ctrl/⌘ + K anywhere</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Header search affordance — opens the palette and advertises its shortcut. */
+const emptySubscribe = () => () => {};
+
+export function CommandPaletteTrigger() {
+  const isMac = useSyncExternalStore(
+    emptySubscribe,
+    () => /mac|iphone|ipad/i.test(window.navigator.platform),
+    () => false,
+  );
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT))}
+      aria-label={`Open command palette (${isMac ? "Command" : "Control"} + K)`}
+      className={cn(
+        "hidden h-10 items-center gap-2.5 rounded-full border border-line-strong bg-surface px-3.5",
+        "font-mono text-label tracking-[0.14em] text-muted uppercase shadow-raised",
+        "transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-raised hover:text-foreground active:translate-y-px md:inline-flex",
+      )}
+    >
+      <span aria-hidden="true">⌘</span>
+      <span aria-hidden="true">Search</span>
+      <kbd
+        aria-hidden="true"
+        className="rounded border border-line-strong bg-surface-sunken px-1.5 py-0.5 text-caption text-faint normal-case"
+      >
+        {isMac ? "⌘K" : "Ctrl K"}
+      </kbd>
+    </button>
+  );
+}

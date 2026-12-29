@@ -71,6 +71,8 @@ Rules:
 - Consume design tokens as utilities (`bg-background`, `text-foreground`, `font-sans`); define new tokens (colours, fonts, spacing) in `@theme` rather than hard-coding arbitrary hex values in components. Arbitrary values only for one-offs.
 - Global/reset styles only in `globals.css`. Component styling belongs in the component (Tailwind classes).
 - Dark mode: respect `prefers-color-scheme` via tokens; do not scatter `dark:` overrides when a token change suffices.
+- Themes are switched by `[data-theme]` on `<html>` (see `src/lib/theme.ts` + `src/components/theme/`). Never hard-code per-theme colours in components — use semantic utilities (`bg-surface`, `text-muted`, `border-line`, `text-accent-strong` for accent _text_). The live reference for every token/primitive in both themes is `/style-guide`; check new primitives there.
+- Motion tokens: `--motion-fast/base/slow` + `--ease-standard/emphasized` (use `duration-(--motion-fast)`/`ease-(--ease-standard)`); entrances via `Reveal`/`animate-enter`. All animation must collapse under `prefers-reduced-motion` (handled globally in `globals.css`).
 - Prettier + ESLint own formatting (`.prettierrc.json`); run `pnpm format` before committing.
 
 ### Tailwind v4 decision

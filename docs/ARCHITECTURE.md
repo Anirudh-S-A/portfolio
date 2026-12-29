@@ -26,6 +26,14 @@ A Next.js (App Router) portfolio site. Content is authored as typed TypeScript d
 
 Empty folders carry a `.gitkeep` until their first real file lands — no placeholder components.
 
+## Homepage composition (Sprint 3)
+
+`src/app/page.tsx` composes `SiteHeader` + sections (`hero`, `introduction`, `projects`, `skills`, `experience`, `about`, `learning`, `writing`, `contact` in `src/components/sections/`) + `SiteFooter` (`src/components/layout/`). Each section has a distinct layout treatment (see `docs/DECISIONS.md`, 2026-12-30) but shares the SectionHeading index system (01–08) and spacing tokens. All copy, projects, skills, experience, learning, and writing entries come from typed files in `src/data/`; components contain no hard-coded personal content. Header and scroll-reveal are the only client components on the page besides the theme toggle and copy-email button.
+
+## Project system (Sprint 4)
+
+`src/data/projects.ts` is the project content model (see `docs/DECISIONS.md` 2026-12-30). Rendering lives in `src/components/projects/`: `ProjectVisual` (image or labelled pattern-tile fallback), `ProjectCard` (explorer results + related), `FeaturedProjects` (landing rows), `ProjectExplorer` (client search/filter/sort with live counts and empty states), and `case-study.tsx` (`CaseStudyHero`, `CaseStudyBody`, `MlCaseStudy`, `RelatedProjects` — each section renders only when its data exists). Routes: `src/app/projects/page.tsx` and `src/app/projects/[slug]/page.tsx` (SSG + metadata + `notFound()`). The homepage featured section reads the same `featuredProjects` export.
+
 ## Data flow
 
 ```
@@ -38,9 +46,11 @@ Data files export typed values (e.g. `type Project = {...}; export const project
 
 `@/*` maps to `src/*` (both `tsconfig.json` paths and Next.js resolution). Prefer `@/data/projects` over relative paths beyond one level.
 
-## Styling
+## Styling & theming
 
-Tailwind CSS **v4** (CSS-first). `src/app/globals.css` imports `tailwindcss` and declares design tokens in `@theme` (colours such as `--color-background`/`--color-foreground`, font families). Components use token-based utilities; dark mode follows `prefers-color-scheme` through the tokens. See `docs/TECH_STACK.md` for the v3-vs-v4 rationale and `AGENTS.md` for token conventions.
+Tailwind CSS **v4** (CSS-first). `src/app/globals.css` holds the whole token system: semantic colour variables switched by `[data-theme="light"|"dark"]` (mapped to utilities via `@theme inline`), a type scale (`--text-display`…`--text-label`), radii, two elevations, motion tokens, breakpoints, and fluid gutter/section spacing. Fonts are Fraunces (display), Archivo (sans), IBM Plex Mono (labels) via `next/font/google` variables.
+
+Theming lives in `src/lib/theme.ts` (storage key, types, pre-paint init script) and `src/components/theme/` (`ThemeProvider` — persisted explicit choice else live OS preference; `ThemeToggle` — accessible button). `app/layout.tsx` stamps `data-theme` before first paint, so there is no theme flash; a no-JS `@media (prefers-color-scheme)` fallback covers script-less rendering. Primitives live in `src/components/ui/` (Container, Button, TextLink/ArrowLink, Badge, Card suite, SectionHeading, Divider, Skeleton/Spinner/LoadingState, Reveal). `/style-guide` is the live sandbox for both themes. See `docs/DECISIONS.md` (2026-12-30) for rationale and contrast figures.
 
 ## Quality gates
 
