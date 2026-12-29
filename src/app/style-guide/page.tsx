@@ -11,6 +11,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/style-guide" },
   title: "Style guide — Design system",
   description:
     "Live sandbox for the portfolio design system: tokens, themes, type, and primitives.",
@@ -61,7 +62,7 @@ function Swatch({ name, variable }: { name: string; variable: string }) {
 
 export default function StyleGuidePage() {
   return (
-    <main className="pb-section">
+    <main id="main-content" className="pb-section">
       <Container className="flex items-center justify-between gap-4 py-6">
         <p className="font-mono text-label tracking-[0.14em] text-muted uppercase">
           Sandbox — Sprint 02

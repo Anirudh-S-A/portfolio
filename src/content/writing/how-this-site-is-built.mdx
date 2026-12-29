@@ -1,0 +1,43 @@
+---
+title: "[Template] How this site is built"
+description: "Template article demonstrating the MDX writing pipeline — frontmatter, headings, code, tables, and blockquotes. Replace with a real piece or delete the file."
+date: "2026-12-30"
+tags: ["nextjs", "typescript", "meta"]
+---
+
+This is a **template article**. It exists so the writing system — metadata, reading time, tags, related articles, and syntax highlighting — can be seen working end-to-end. Replace its content with a real piece, or delete the file from `src/content/writing/` and it disappears from the index.
+
+## The short version
+
+Everything on this site is either a design token, a typed data file, or an MDX file. There is no database and no CMS: opening a pull request is the publishing workflow.
+
+```tsx
+// A typed content model: components render, data describes.
+export type Project = {
+  slug: string;
+  title: string;
+  technologies: string[];
+  featured: boolean;
+};
+```
+
+## Why files, not a database
+
+- **Reviewable** — writing improvements get diffs, like code.
+- **Portable** — the content is plain text under version control.
+- **Fast** — articles prerender to static HTML at build time.
+
+> Constraints breed identity. A small, deliberate system beats a pile of options — that applies to content tooling too.
+
+## The pipeline at a glance
+
+| Layer        | Choice           | Why                                              |
+| ------------ | ---------------- | ------------------------------------------------ |
+| Format       | MDX              | Markdown where possible, components where useful |
+| Metadata     | Frontmatter      | Title, date, tags live with the text             |
+| Highlighting | rehype-highlight | Build-time, no client JavaScript                 |
+| Reading time | Word count ÷ 200 | Computed from the source, no service needed      |
+
+## What to write here
+
+Real pieces belong in this folder: one `.mdx` file per article, frontmatter on top, prose below. Add the file to the registry in `src/content/writing/index.ts`, and it gets a page, an index row, and related-article links automatically.

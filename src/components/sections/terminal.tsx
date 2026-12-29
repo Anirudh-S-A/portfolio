@@ -168,7 +168,7 @@ export function Terminal() {
                   spellCheck={false}
                   placeholder="help"
                   aria-describedby="terminal-hints"
-                  className="w-full bg-transparent font-medium text-background caret-[var(--accent-on-inverted)] outline-none placeholder:text-background/35"
+                  className="w-full bg-transparent font-medium text-background caret-[var(--accent-on-inverted)] placeholder:text-background/60"
                 />
               </form>
             </div>
@@ -184,7 +184,7 @@ export function Terminal() {
               key={command}
               type="button"
               onClick={() => runQuick(command)}
-              className="h-9 rounded-full border border-line-strong bg-surface px-4 font-mono text-caption tracking-[0.08em] text-muted uppercase transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-raised hover:text-accent-strong active:translate-y-px"
+              className="inline-flex h-11 items-center rounded-full border border-line-strong bg-surface px-4 font-mono text-caption tracking-[0.08em] text-muted uppercase transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-raised hover:text-accent-strong active:translate-y-px"
             >
               {command}
             </button>

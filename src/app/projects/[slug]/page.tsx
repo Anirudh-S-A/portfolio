@@ -8,7 +8,9 @@ import {
   MlCaseStudy,
   RelatedProjects,
 } from "@/components/projects/case-study";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getProjectBySlug, getRelatedProjects, projects } from "@/data/projects";
+import { absoluteUrl } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,10 +26,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${project.title} — Case Study`,
     description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: project.title,
       description: project.summary,
       type: "article",
+      url: `/projects/${project.slug}`,
     },
   };
 }
@@ -41,8 +45,20 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.summary,
+          url: absoluteUrl(`/projects/${project.slug}`),
+          genre: project.category,
+          dateCreated: String(project.year),
+          author: { "@type": "Person", name: "Portfolio author" },
+        }}
+      />
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <article>
           <CaseStudyHero project={project} />
           <CaseStudyBody project={project} />

@@ -23,7 +23,7 @@
   --surface-sunken: #eae4d4;
   --foreground: #171512;
   --muted: #655f53;
-  --faint: #8a8474;
+  --faint: #6a6455;
   --line: #d9d1be;
   --line-strong: #a99e83;
   --accent: #d93a0e;
@@ -54,7 +54,7 @@
   --surface-sunken: #0c0b0a;
   --foreground: #ece7dc;
   --muted: #aaa392;
-  --faint: #7e7768;
+  --faint: #8f8878;
   --line: #38332b;
   --line-strong: #5f5745;
   --accent: #ff5c28;
@@ -81,7 +81,7 @@
     --surface-sunken: #0c0b0a;
     --foreground: #ece7dc;
     --muted: #aaa392;
-    --faint: #7e7768;
+    --faint: #8f8878;
     --line: #38332b;
     --line-strong: #5f5745;
     --accent: #ff5c28;
@@ -226,6 +226,55 @@ html.theme-ready body {
 ::selection {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+/*
+ * Syntax highlighting (rehype-highlight output inside article <pre>).
+ * Compact GitHub-dark-inspired palette on the articles' fixed dark code
+ * surface — dark in both themes by design.
+ */
+pre .hljs {
+  color: #e6edf3;
+}
+pre .hljs-keyword,
+pre .hljs-type,
+pre .hljs-doctag {
+  color: #ff7b72;
+}
+pre .hljs-string,
+pre .hljs-regexp,
+pre .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+pre .hljs-number,
+pre .hljs-literal {
+  color: #79c0ff;
+}
+pre .hljs-title,
+pre .hljs-title.function_,
+pre .hljs-name {
+  color: #d2a8ff;
+}
+pre .hljs-attr,
+pre .hljs-attribute,
+pre .hljs-variable,
+pre .hljs-template-variable,
+pre .hljs-selector-id,
+pre .hljs-selector-class {
+  color: #79c0ff;
+}
+pre .hljs-built_in,
+pre .hljs-builtin-name {
+  color: #ffa657;
+}
+pre .hljs-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+pre .hljs-symbol,
+pre .hljs-meta,
+pre .hljs-selector-tag {
+  color: #7ee787;
 }
 
 :focus-visible {

@@ -8,6 +8,7 @@ import {
   filterPaletteCommands,
   type PaletteCommandId,
 } from "@/lib/command-commands";
+import { downloadResume } from "@/lib/resume";
 import { cn } from "@/lib/cn";
 import { useToast } from "./toast";
 
@@ -99,16 +100,17 @@ export function CommandPalette() {
         return;
       }
       if (id === "resume") {
-        const anchor = document.createElement("a");
-        anchor.href = "/resume.pdf";
-        anchor.download = "resume.pdf";
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
-        toast(
-          "Résumé download started",
-          "resume.pdf — placeholder until a real file replaces it in public/.",
-        );
+        void (async () => {
+          const result = await downloadResume();
+          if (result.ok) {
+            toast(
+              "Résumé download started",
+              "Placeholder file until a real résumé replaces it in public/.",
+            );
+          } else {
+            toast("Résumé unavailable", result.reason);
+          }
+        })();
         return;
       }
       const href = destinations[id];
@@ -153,6 +155,26 @@ export function CommandPalette() {
         aria-modal="true"
         aria-label="Command palette"
         className="animate-enter relative w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-surface shadow-overlay"
+        onKeyDown={(event) => {
+          // Simple focus trap: Tab cycles only within the dialog.
+          if (event.key !== "Tab") return;
+          const focusable = Array.from(
+            event.currentTarget.querySelectorAll<HTMLElement>(
+              'input, button:not([tabindex="-1"]), a[href]',
+            ),
+          ).filter((el) => !el.hasAttribute("disabled"));
+          if (focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (!first || !last) return;
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }}
       >
         <div className="flex items-center gap-3 border-b border-line px-5">
           <span aria-hidden="true" className="font-mono text-accent-strong">

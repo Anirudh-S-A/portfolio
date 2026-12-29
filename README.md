@@ -51,7 +51,13 @@ Next.js 16 (App Router) · React 19 · TypeScript 5.9 (strict) · Tailwind CSS 4
 
 ## Deployment
 
-Vercel (preferred) or Netlify. Build command: `pnpm build`. No CMS or environment variables are required for the current foundation.
+Vercel (preferred, config in `vercel.json`) or Netlify (`netlify.toml`). Build command:
+`pnpm build`. Copy `.env.example` to `.env.local` for local values — set at minimum
+`NEXT_PUBLIC_SITE_URL` in production; contact-form delivery uses the optional
+`CONTACT_WEBHOOK_URL`. Full instructions (platform setup, domains, previews, rollback,
+verification checklist): [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). CI runs on GitHub Actions
+(`.github/workflows/ci.yml`): install (frozen lockfile), lint, typecheck, `pnpm test:logic`,
+format check, production build.
 
 ## Documentation
 

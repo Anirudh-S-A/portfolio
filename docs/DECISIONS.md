@@ -2,6 +2,19 @@
 
 Architecture decisions for this portfolio, with rationale. Add new decisions at the top; never silently reverse one — supersede it with a new entry.
 
+## 2026-12-30 — Motion-first direction approved; implementation phased (no code yet)
+
+- **Decision:** adopt `docs/MOTION_ARCHITECTURE.md` as the governing plan before any animation implementation. Hybrid engine: CSS/WAAPI token core (existing) + Motion for React (`motion` v15, React 19 ✓) introduced only where orchestration needs it (hero sequencing, presence animations, springs), lazy-loaded via `LazyMotion`; GSAP rejected, View Transitions monitored.
+- **Visual distinctiveness:** paired composition changes (hero collage + kinetic type, skills/explorer bento mixes, sticky experience rail, sticky case-study visual rail) land _with_ their motion phases (9–11) to break the repeated heading→fade→cards rhythm — motion alone was judged insufficient.
+- **Gates:** per-section interaction matrix (trigger/behaviour/mobile/reduced-motion/perf), bundle budget ≤20 kB gzip/route delta, keyboard/touch parity, reduced-motion as a designed rendering. Phase 12 re-decides the Motion dependency with measurements before it lands.
+
+## 2026-12-30 — Functional integrations (Sprint 6)
+
+- **Contact form:** shared validation (`src/lib/contact.ts`, used by both client form and `POST /api/contact`), honeypot trap, per-IP in-memory rate limit (5/10 min; per-instance on serverless — documented caveat), and configuration-driven delivery via `CONTACT_WEBHOOK_URL` (any HTTPS JSON endpoint; unset ⇒ validated-and-accepted with `delivered:false`, which the UI states honestly rather than claiming a send). No vendor SDK, no secrets in code; env names only in `.env.example`.
+- **Résumé:** path configurable via `NEXT_PUBLIC_RESUME_PATH` (default `/resume.pdf`, placeholder file shipped). `downloadResume()` HEAD-checks first — missing files produce a toast explaining the problem instead of a 404 download. Used by the command palette and footer.
+- **GitHub:** NOT in the originally approved architecture (typed local data, no runtime fetching), so it is implemented as an _optional, degradable_ server component: public profile + 6 most-recent repos, `next.revalidate: 3600` caching, optional server-only `GITHUB_TOKEN`, and graceful placeholder/failure cards. It activates only when `profile.githubUsername` is a real username in `src/data/profile.ts`. Parsing is pure/testable in `src/lib/github.ts`.
+- **Writing:** MDX via `@next/mdx` (remark-gfm + rehype-highlight), files in `src/content/writing/*.mdx` with gray-matter frontmatter (title/description/date/tags/draft), reading time from word count, tag filtering at `/writing`, related articles by shared tags, SSG article pages at `/writing/[slug]`. This supersedes the Sprint-3 typed-placeholder `writing.ts` (deleted). Two clearly-labelled template articles ship so the pipeline is exercisable; no database/CMS.
+
 ## 2026-12-30 — Advanced interactions (Sprint 5)
 
 - **Motion solution:** the existing CSS-token system (durations/easings as variables, `Reveal`, keyframes) remains the only animation engine — no animation library was justified. `src/lib/motion.ts` mirrors the tokens + `staggerDelay`/`prefersReducedMotion` helpers as the reusable variant layer. Everything collapses under `prefers-reduced-motion` (global CSS + JS checks).

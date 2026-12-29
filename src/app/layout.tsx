@@ -4,6 +4,8 @@ import { BackToTop } from "@/components/interactions/back-to-top";
 import { CommandPalette } from "@/components/interactions/command-palette";
 import { ToastProvider } from "@/components/interactions/toast";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -27,9 +29,31 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const siteTitle = `${profile.name} — Portfolio`;
+const siteDescription = `${profile.role} based in ${profile.location}. Projects, experience, writing, and contact — built with Next.js, React, and TypeScript.`;
+
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio built with Next.js, React, and TypeScript.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: siteTitle,
+    template: "%s",
+  },
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: siteTitle,
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -46,6 +70,12 @@ export default function RootLayout({
       <body className={`${archivo.variable} ${fraunces.variable} ${plexMono.variable} antialiased`}>
         <ThemeProvider>
           <ToastProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[80] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-mono focus:text-label focus:tracking-[0.14em] focus:text-accent-foreground focus:uppercase focus:shadow-overlay"
+            >
+              Skip to content
+            </a>
             {children}
             <BackToTop />
             <CommandPalette />

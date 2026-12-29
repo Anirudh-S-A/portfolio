@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { featuredProjects, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projects — Explorer",
   description:
     "Search, filter, and sort the project index, then open a full case study for architecture, challenges, results, and lessons learned.",
@@ -23,7 +24,7 @@ export default async function ProjectsPage({
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <Container className="pt-14 pb-6 lg:pt-20">
           <Reveal>
             <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">

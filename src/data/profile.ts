@@ -21,6 +21,8 @@ export type Profile = {
   location: string;
   /** Placeholder — replace with a real inbox you monitor. */
   email: string;
+  /** Public GitHub username for the activity section. Placeholder until set. */
+  githubUsername: string;
   status: string;
   hero: {
     eyebrow: string;
@@ -53,6 +55,7 @@ export const profile: Profile = {
   role: "[Role — e.g. Software Engineer]",
   location: "[City, Country]",
   email: "hello@yourname.dev",
+  githubUsername: "your-username",
   status: "[Current status — e.g. Open to opportunities]",
   hero: {
     eyebrow: "Portfolio · Index of work and notes",

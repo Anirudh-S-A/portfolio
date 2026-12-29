@@ -32,7 +32,7 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-9 items-center rounded-full border px-4 font-mono text-caption tracking-[0.1em] uppercase",
+        "inline-flex h-11 items-center rounded-full border px-4 font-mono text-caption tracking-[0.1em] uppercase",
         "transition-[background-color,color,border-color] duration-(--motion-fast) ease-(--ease-standard)",
         active
           ? "border-accent bg-accent text-accent-foreground"

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResumeDownloadLink } from "@/components/interactions/resume-download-link";
 import { Container } from "@/components/ui/container";
 import { Divider } from "@/components/ui/divider";
 import { navigation } from "@/data/navigation";
@@ -57,6 +58,9 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
+              <li>
+                <ResumeDownloadLink />
+              </li>
               <li>
                 <a
                   href="/style-guide"

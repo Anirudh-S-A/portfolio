@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { ArrowLink } from "@/components/ui/link";
 import { profile } from "@/data/profile";
 import { CopyEmailButton } from "./copy-email-button";
+import { ContactForm } from "./contact-form";
 
 /**
  * Contact call-to-action — the warmest surface on the page: an
@@ -55,6 +56,10 @@ export function Contact() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-10">
+          <ContactForm />
+        </div>
       </Container>
     </section>
   );

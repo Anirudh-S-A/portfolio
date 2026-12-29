@@ -77,7 +77,7 @@ export function SiteHeader() {
 
   const linkClasses = (sectionId: string) =>
     cn(
-      "relative px-1 py-2 font-mono text-label tracking-[0.14em] uppercase transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+      "relative flex min-h-11 items-center px-1 font-mono text-label tracking-[0.14em] uppercase transition-colors duration-(--motion-fast) ease-(--ease-standard)",
       activeId === sectionId ? "text-accent-strong" : "text-muted hover:text-foreground",
     );
 
@@ -114,7 +114,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Sections" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-5 xl:flex">
           {navigation.map((item) => (
             <a
               key={item.sectionId}
@@ -140,7 +140,7 @@ export function SiteHeader() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 font-mono text-label tracking-[0.14em] text-foreground uppercase lg:hidden"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 font-mono text-label tracking-[0.14em] text-foreground uppercase xl:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -156,7 +156,7 @@ export function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="Sections (mobile)"
-          className="border-t border-line bg-background lg:hidden"
+          className="border-t border-line bg-background xl:hidden"
         >
           <Container className="flex flex-col py-4">
             {navigation.map((item, index) => (

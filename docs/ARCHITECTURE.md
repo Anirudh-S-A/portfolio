@@ -26,6 +26,14 @@ A Next.js (App Router) portfolio site. Content is authored as typed TypeScript d
 
 Empty folders carry a `.gitkeep` until their first real file lands — no placeholder components.
 
+## Motion & interaction architecture
+
+See `docs/MOTION_ARCHITECTURE.md` for the full system: token-driven CSS/WAAPI core,
+selective Motion-for-React adoption gate, reusable primitives (`Reveal` variants, stagger
+groups, magnetic/tilt/spotlight cards), per-section interaction matrix, and Phases 9–13.
+Current implementation (pre-Phase 9): CSS token transitions, IO-based `Reveal`, one hero
+`Parallax`, header scroll progress — no animation dependency installed.
+
 ## Homepage composition (Sprint 3)
 
 `src/app/page.tsx` composes `SiteHeader` + sections (`hero`, `introduction`, `projects`, `skills`, `experience`, `about`, `learning`, `writing`, `contact` in `src/components/sections/`) + `SiteFooter` (`src/components/layout/`). Each section has a distinct layout treatment (see `docs/DECISIONS.md`, 2026-12-30) but shares the SectionHeading index system (01–08) and spacing tokens. All copy, projects, skills, experience, learning, and writing entries come from typed files in `src/data/`; components contain no hard-coded personal content. Header and scroll-reveal are the only client components on the page besides the theme toggle and copy-email button.

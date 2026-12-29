@@ -1,0 +1,34 @@
+---
+title: "[Template] Notes on design tokens"
+description: "Template article on this site's token system — semantic colours, two elevations, one easing curve. Replace with real notes or delete the file."
+date: "2026-12-30"
+tags: ["design", "css"]
+---
+
+This is a **template article** demonstrating a second entry in the writing index, so tag filtering and related-article links have something real to operate on. The notes below are genuine — they describe the system this very page is styled with.
+
+## Semantic names, not swatches
+
+Components never reference raw hex values. They reference _roles_ — `background`, `surface`, `accent-strong` — and the theme layer decides what those roles look like today.
+
+```css
+:root {
+  --accent: #d93a0e;
+  --accent-strong: #a82a07; /* for accent *text* on paper (AA) */
+}
+
+:root[data-theme="dark"] {
+  --accent: #ff5c28;
+  --accent-strong: #ff6a38;
+}
+```
+
+## Restraint as a feature
+
+- **Two elevations**, not six. Most separation comes from hairline borders.
+- **One easing curve** for UI motion, one for entrances.
+- **One accent colour**, spent on focus rings, primary actions, and index marks — never as a wash.
+
+## The test
+
+Open the style guide (`/style-guide`) and flip the theme. If anything needs a per-theme override inside a component, the token layer is missing a role — add the role, fix it once, and every component inherits the correction.

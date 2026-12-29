@@ -81,10 +81,13 @@ Verified against the npm registry at scaffold time: Tailwind `4.3.x` with `@tail
 
 ## Animation guidelines
 
-- Animate sparingly and purposefully (entrance, hover feedback); no gratuitous motion.
-- Prefer CSS/Tailwind transitions and transforms (`transform`, `opacity`) over layout-affecting properties.
-- Respect `prefers-reduced-motion`: disable or reduce animation under it, including scroll-triggered effects.
-- No new animation library unless an approved sprint requires it; if added, keep it client-leaf-only and lazy where possible.
+Motion is governed by `docs/MOTION_ARCHITECTURE.md` — read it before touching animation. Summary:
+
+- Animate sparingly and purposefully (entrance, hover feedback); no gratuitous motion. Every animation needs a documented trigger/behaviour/mobile/reduced-motion/perf entry in that doc's per-section matrix.
+- Prefer CSS/Tailwind transitions and transforms (`transform`, `opacity`) over layout-affecting properties. Tokens live in `globals.css` (`--motion-*`, `--ease-*`) mirrored by `src/lib/motion.ts`; components consume variants (e.g. `Reveal`), never magic numbers.
+- Respect `prefers-reduced-motion`: disable or reduce animation under it, including scroll-triggered effects. Interactions must work identically by keyboard and touch; pointer-only effects (tilt, magnetic, cursor glow) are desktop enhancements over a static usable state.
+- No new animation library unless an approved phase requires it. Current decision: CSS/WAAPI core + Motion for React (`motion` package) only where orchestration needs it, lazy-loaded — see the architecture doc's evaluation. Keep any library client-leaf-only and code-split.
+- Performance budgets in docs/MOTION_ARCHITECTURE.md §10 (bundle delta, passive+rAF listeners, observers unobserve after firing) are acceptance criteria, not aspirations.
 
 ## Accessibility requirements (WCAG 2.2 AA target)
 
