@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (Tailwind CSS v4, CSS-first config).
+ * Add or change tokens here via @theme; use them as utilities
+ * (e.g. bg-background, text-foreground, font-sans) rather than
+ * hard-coding raw values in components. See docs/ARCHITECTURE.md.
+ */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
