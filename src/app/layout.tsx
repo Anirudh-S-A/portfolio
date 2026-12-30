@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import { BackToTop } from "@/components/interactions/back-to-top";
+import { AmbientOrbs } from "@/components/interactions/ambient-orbs";
+import { BottomDock } from "@/components/layout/bottom-dock";
 import { CursorGlow } from "@/components/interactions/cursor-glow";
 import { IntroLoader } from "@/components/interactions/intro-loader";
 import { SmoothScroll } from "@/components/interactions/smooth-scroll";
@@ -79,10 +81,16 @@ export default function RootLayout({
             >
               Skip to content
             </a>
+            <AmbientOrbs />
             <IntroLoader />
             <SmoothScroll />
             <CursorGlow />
+            <div
+              aria-hidden="true"
+              className="grain-overlay pointer-events-none fixed inset-0 z-[35] opacity-[0.05] mix-blend-overlay"
+            />
             {children}
+            <BottomDock />
             <BackToTop />
             <CommandPalette />
           </ToastProvider>

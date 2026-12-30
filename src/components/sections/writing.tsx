@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
+import { GhostWord } from "@/components/ui/ghost-word";
 import { ArrowLink } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -17,8 +18,9 @@ export function Writing() {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="scroll-mt-24 bg-surface-sunken/45 py-20 lg:py-28"
+      className="relative scroll-mt-24 overflow-x-clip bg-surface-sunken/45 py-20 lg:py-28"
     >
+      <GhostWord factor={0.07}>NOTES</GhostWord>
       <Container>
         <SectionHeading
           index="07"

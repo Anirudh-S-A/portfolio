@@ -1,3 +1,4 @@
+import { Magnetic } from "@/components/interactions/magnetic";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
@@ -35,9 +36,11 @@ export function Contact() {
 
             <p className="mt-8 font-mono text-body text-foreground">{profile.email}</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-              <Button href={`mailto:${profile.email}`} size="lg">
-                Email me
-              </Button>
+              <Magnetic strength={0.2}>
+                <Button href={`mailto:${profile.email}`} size="lg">
+                  Email me
+                </Button>
+              </Magnetic>
               <CopyEmailButton email={profile.email} />
             </div>
 

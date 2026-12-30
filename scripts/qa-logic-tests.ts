@@ -7,6 +7,7 @@
  * HTTP-level behaviour is covered by the production-build checks in QA.
  */
 import assert from "node:assert/strict";
+import { activeSectionIndex } from "../src/lib/active-section.ts";
 import { filterPaletteCommands, paletteCommands } from "../src/lib/command-commands.ts";
 import { sanitiseContactInput, validateContact, isValidContact } from "../src/lib/contact.ts";
 import {
@@ -204,5 +205,12 @@ check("motion: pinned progress start", pinnedScrollProgress(0, 3000, 1000) === 0
 check("motion: pinned progress mid", pinnedScrollProgress(-1000, 3000, 1000) === 0.5);
 check("motion: pinned progress end", pinnedScrollProgress(-2000, 3000, 1000) === 1);
 check("motion: pinned progress short section", pinnedScrollProgress(-100, 800, 1000) === 0);
+
+/* Scrollspy: last section whose top passed the threshold line */
+check("scrollspy: none above first", activeSectionIndex([500, 1500, 2500], 315) === -1);
+check("scrollspy: first passed", activeSectionIndex([100, 1500, 2500], 315) === 0);
+check("scrollspy: clicked section wins at rest", activeSectionIndex([-800, 88, 1400], 315) === 1);
+check("scrollspy: deep in page", activeSectionIndex([-3000, -2000, -500, 900], 315) === 2);
+check("scrollspy: empty list", activeSectionIndex([], 315) === -1);
 
 console.log(`\nAll ${passed} QA logic checks passed.`);

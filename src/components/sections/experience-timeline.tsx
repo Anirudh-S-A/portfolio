@@ -23,7 +23,10 @@ function TimelineEntry({ entry, index }: { entry: ExperienceEntry; index: number
   });
 
   return (
-    <li ref={ref} className="relative grid gap-2 pb-14 last:pb-2 lg:grid-cols-[11rem_1fr] lg:gap-0">
+    <li
+      ref={ref}
+      className="group/entry relative grid gap-2 pb-9 last:pb-2 lg:grid-cols-[11rem_1fr] lg:gap-0"
+    >
       <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase lg:sticky lg:top-28 lg:self-start lg:pr-10 lg:text-right">
         {entry.period}
       </p>
@@ -34,21 +37,22 @@ function TimelineEntry({ entry, index }: { entry: ExperienceEntry; index: number
           className={cn(
             "absolute top-2 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-background transition-[background-color,scale] duration-(--motion-base) ease-(--ease-spring-soft)",
             inView
-              ? "scale-110 bg-accent shadow-raised"
-              : index === 0
-                ? "bg-line-strong"
-                : "bg-line-strong",
+              ? "scale-110 bg-accent shadow-raised group-hover/entry:scale-125"
+              : "bg-line-strong",
           )}
         />
-        <Reveal variant="slide-left" delay={index * 60}>
-          <h3 className="font-display text-h2 font-medium text-foreground">
+        <Reveal variant="rise-3d" delay={index * 40}>
+          <h3 className="font-display text-h3 font-medium text-foreground transition-[color,transform] duration-(--motion-base) ease-(--ease-standard) group-hover/entry:translate-x-1 group-hover/entry:text-accent-strong">
             {entry.role}
             <span className="text-muted"> · {entry.organisation}</span>
           </h3>
-          <p className="mt-3 max-w-prose text-body-lg text-muted">{entry.summary}</p>
-          <ul className="mt-4 flex max-w-prose flex-col gap-2">
+          <p className="mt-2 max-w-prose text-body text-muted">{entry.summary}</p>
+          <ul className="mt-3 flex max-w-prose flex-col gap-1.5">
             {entry.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3 text-body text-muted">
+              <li
+                key={highlight}
+                className="flex gap-3 text-small text-muted transition-transform duration-(--motion-base) ease-(--ease-standard) group-hover/entry:translate-x-0.5"
+              >
                 <span aria-hidden="true" className="mt-0.5 text-accent-strong">
                   —
                 </span>

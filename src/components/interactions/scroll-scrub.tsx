@@ -13,24 +13,31 @@ import { cn } from "@/lib/cn";
 
 function useScrub(
   outerRef: React.RefObject<HTMLDivElement | null>,
-  apply: (progress: number) => void,
+  apply: (progress: number, velocityDeg: number) => void,
 ) {
   const reduced = usePrefersReducedMotion();
   useEffect(() => {
     const el = outerRef.current;
     if (!el) return;
     if (reduced) {
-      apply(1);
+      apply(1, 0);
       return;
     }
     let raf = 0;
+    let prevTop = el.getBoundingClientRect().top;
+    let velocity = 0;
     const update = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       // 0 when the element's top hits 90% of viewport height, 1 when its
       // centre passes viewport centre — a short, satisfying scrub window.
       const progress = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / (vh * 0.5)));
-      apply(progress);
+      // Velocity skew: smoothed scroll speed clamped — visuals lean into
+      // fast scrolls and settle as scrolling slows (transform-only).
+      const instant = Math.max(-6, Math.min(6, (prevTop - rect.top) * 0.03));
+      velocity += (instant - velocity) * 0.35;
+      prevTop = rect.top;
+      apply(progress, velocity);
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -83,10 +90,10 @@ export function ParallaxInner({
   const inner = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
 
-  useScrub(outer, (p) => {
+  useScrub(outer, (p, skew) => {
     if (inner.current) {
       const shift = reduced ? 0 : (0.5 - p) * 2 * maxShift;
-      inner.current.style.transform = `translateY(${shift.toFixed(1)}px) scale(1.15)`;
+      inner.current.style.transform = `translateY(${shift.toFixed(1)}px) scale(1.15) skewY(${reduced ? 0 : skew.toFixed(2)}deg)`;
     }
   });
 

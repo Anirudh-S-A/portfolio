@@ -10,7 +10,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="pb-10">
+    <footer className="pb-28">
       <Container>
         <Divider />
         <div className="grid gap-10 pt-12 md:grid-cols-[1.4fr_1fr_1fr]">

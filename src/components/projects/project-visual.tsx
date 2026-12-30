@@ -54,7 +54,7 @@ export function ProjectVisual({
       src={media.src}
       alt={alt}
       fill
-      className="object-cover"
+      className="object-cover transition-transform duration-(--motion-slower) ease-(--ease-emphasized) group-hover:scale-[1.05]"
       sizes="(min-width: 1024px) 50vw, 100vw"
     />
   ) : null;
@@ -64,12 +64,12 @@ export function ProjectVisual({
       {indexLabel ? (
         <span
           aria-hidden="true"
-          className="absolute top-4 left-5 font-mono text-caption tracking-[0.14em] text-faint"
+          className="absolute top-4 left-5 font-mono text-caption tracking-[0.14em] text-faint transition-transform duration-(--motion-base) ease-(--ease-standard) group-hover:translate-x-1"
         >
           {indexLabel}
         </span>
       ) : null}
-      <span className="mt-auto p-5 font-mono text-caption text-muted">
+      <span className="relative mt-auto p-5 font-mono text-caption text-muted transition-transform duration-(--motion-base) ease-(--ease-standard) group-hover:translate-x-1">
         {media.caption ?? `Visual placeholder — ${label}`}
       </span>
     </>
@@ -91,7 +91,7 @@ export function ProjectVisual({
             role="img"
             aria-label={alt}
             style={patternStyles[media.pattern ?? "dots"]}
-            className="relative flex h-full w-full overflow-hidden bg-surface"
+            className="relative flex h-full w-full overflow-hidden bg-surface transition-transform duration-(--motion-slower) ease-(--ease-emphasized) group-hover:scale-[1.05]"
           >
             {patternTile}
           </div>
@@ -108,12 +108,16 @@ export function ProjectVisual({
     <div
       role="img"
       aria-label={alt}
-      style={patternStyles[media.pattern ?? "dots"]}
       className={cn(
         "relative flex overflow-hidden rounded-lg border border-line bg-surface",
         className,
       )}
     >
+      <div
+        aria-hidden="true"
+        style={patternStyles[media.pattern ?? "dots"]}
+        className="absolute inset-0 transition-transform duration-(--motion-slower) ease-(--ease-emphasized) group-hover:scale-105"
+      />
       {patternTile}
     </div>
   );

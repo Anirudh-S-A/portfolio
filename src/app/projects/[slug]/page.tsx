@@ -14,6 +14,7 @@ import { Container } from "@/components/ui/container";
 import { ArrowLink } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
+import { CaseStudyRailNav, type CaseSectionLink } from "@/components/projects/case-study-rail-nav";
 import { getProjectBySlug, getRelatedProjects, projects } from "@/data/projects";
 import { absoluteUrl } from "@/lib/site";
 
@@ -48,6 +49,24 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   const related = getRelatedProjects(project);
 
+  // Section list mirrors CaseStudyBodyContent's conditional numbering (cs-01…).
+  const caseSections: CaseSectionLink[] = [];
+  {
+    let n = 0;
+    const add = (label: string, present: boolean) => {
+      if (present) caseSections.push({ id: `cs-${String(++n).padStart(2, "0")}`, label });
+    };
+    add("Overview", project.description.length > 0);
+    add("Problem & motivation", Boolean(project.problem || project.motivation));
+    add("Architecture", Boolean(project.architecture?.length));
+    add("Implementation", Boolean(project.implementation?.length));
+    add("Screenshots", project.screenshots.length > 0);
+    add("Challenges & solutions", Boolean(project.challenges?.length));
+    add("Results", Boolean(project.results?.length));
+    add("Lessons learned", Boolean(project.lessonsLearned?.length));
+    add("Future improvements", Boolean(project.futureImprovements?.length));
+  }
+
   return (
     <>
       <JsonLd
@@ -63,6 +82,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         }}
       />
       <SiteHeader />
+      <CaseStudyRailNav sections={caseSections} />
       <main id="main-content">
         <article>
           <Container className="pt-10 lg:pt-16">

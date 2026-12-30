@@ -1,9 +1,11 @@
+import { HeroCanvas } from "@/components/interactions/hero-canvas";
 import { Magnetic } from "@/components/interactions/magnetic";
 import Image from "next/image";
 import { Parallax } from "@/components/interactions/parallax";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { StaggerGroup, StaggerItem } from "@/components/ui/stagger";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/cn";
@@ -70,11 +72,22 @@ function KineticHeadline() {
  */
 export function Hero() {
   return (
-    <section id="top" aria-label="Introduction headline" className="overflow-x-clip">
-      <Container className="grid gap-14 pt-14 pb-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
+    <section id="top" aria-label="Introduction headline" className="relative overflow-x-clip">
+      <HeroCanvas />
+      {/* Ambient depth: two soft accent glows drifting at different rates on scroll. */}
+      <Parallax factor={0.03} className="pointer-events-none absolute top-40 -left-40">
+        <span aria-hidden="true" className="block h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
+      </Parallax>
+      <Parallax factor={-0.045} className="pointer-events-none absolute top-64 -right-32">
+        <span
+          aria-hidden="true"
+          className="block h-80 w-80 rounded-full bg-accent-subtle blur-3xl"
+        />
+      </Parallax>
+      <Container className="relative z-10 grid gap-14 pt-14 pb-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
         <div className="relative lg:col-span-7">
-          <div className="relative">
-            <Reveal>
+          <Parallax factor={-0.025} className="relative">
+            <Reveal delay={550}>
               <p className="font-mono text-label tracking-[0.14em] text-accent-strong uppercase">
                 {profile.hero.eyebrow}
               </p>
@@ -83,10 +96,10 @@ export function Hero() {
             <KineticHeadline />
 
             <StaggerGroup>
-              <StaggerItem index={4}>
+              <StaggerItem index={7}>
                 <p className="mt-7 max-w-prose text-body-lg text-muted">{profile.hero.summary}</p>
               </StaggerItem>
-              <StaggerItem index={5}>
+              <StaggerItem index={8}>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <Magnetic strength={0.25}>
                     <Button href="#projects" size="lg">
@@ -99,50 +112,52 @@ export function Hero() {
                 </div>
               </StaggerItem>
             </StaggerGroup>
-          </div>
+          </Parallax>
         </div>
 
         <div className="lg:col-span-4 lg:col-start-9">
-          <Reveal variant="scale" delay={300}>
+          <Reveal variant="scale" delay={650}>
             <Parallax factor={0.04}>
-              <figure className="group relative rotate-1 transition-transform duration-(--motion-slow) ease-(--ease-emphasized) hover:rotate-0">
-                <div className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 translate-x-4 translate-y-4 rounded-lg border border-accent/40"
-                  />
-                  <div className="group/photo relative aspect-[4/3] overflow-hidden rounded-lg border border-line shadow-raised">
-                    <Image
-                      src={profile.photo}
-                      alt={profile.photoAlt}
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 420px, 90vw"
-                      className="object-cover transition-transform duration-(--motion-slower) ease-(--ease-emphasized) group-hover/photo:scale-[1.04]"
-                      style={{ objectPosition: "72% 38%" }}
-                    />
+              <TiltCard maxTilt={4}>
+                <figure className="group relative rotate-1 transition-transform duration-(--motion-slow) ease-(--ease-emphasized) hover:rotate-0">
+                  <div className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+                      className="absolute inset-0 translate-x-4 translate-y-4 rounded-lg border border-accent/40"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-4 left-4 rounded-full bg-black/35 px-3 py-1 font-mono text-caption tracking-[0.14em] text-white uppercase backdrop-blur-sm"
-                    >
-                      Specimen — 01
-                    </span>
+                    <div className="group/photo relative aspect-[4/3] overflow-hidden rounded-lg border border-line shadow-raised">
+                      <Image
+                        src={profile.photo}
+                        alt={profile.photoAlt}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 420px, 90vw"
+                        className="object-cover transition-transform duration-(--motion-slower) ease-(--ease-emphasized) group-hover/photo:scale-[1.04]"
+                        style={{ objectPosition: "72% 38%" }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-4 left-4 rounded-full bg-black/35 px-3 py-1 font-mono text-caption tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+                      >
+                        Specimen — 01
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <figcaption className="absolute bottom-4 left-4 font-mono text-caption text-white">
-                  {profile.name} · {profile.location}
-                </figcaption>
-              </figure>
+                  <figcaption className="absolute bottom-4 left-4 font-mono text-caption text-white">
+                    {profile.name} · {profile.location}
+                  </figcaption>
+                </figure>
+              </TiltCard>
             </Parallax>
           </Reveal>
         </div>
       </Container>
 
-      <Container>
+      <Container className="relative z-10">
         <dl className="grid gap-x-8 gap-y-5 border-t border-line pt-7 pb-4 sm:grid-cols-3">
           <StaggerGroup>
             {meta.map((item, i) => (

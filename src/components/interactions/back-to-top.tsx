@@ -25,7 +25,7 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={cn(
-        "group/tooltip fixed right-4 bottom-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-surface font-mono text-body shadow-raised sm:right-5 sm:bottom-5",
+        "group/tooltip fixed right-4 bottom-24 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-surface font-mono text-body shadow-raised sm:right-5 sm:bottom-24",
         "transition-[opacity,transform,background-color] duration-(--motion-base) ease-(--ease-standard) hover:bg-surface-raised hover:text-accent-strong",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}

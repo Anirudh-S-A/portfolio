@@ -3,7 +3,7 @@
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/cn";
 
-export type RevealVariant = "fade-up" | "fade" | "slide-left" | "clip" | "scale";
+export type RevealVariant = "fade-up" | "fade" | "slide-left" | "clip" | "scale" | "rise-3d";
 
 /**
  * Scroll-reveal wrapper (Phase 9: variants + shared useInView core).

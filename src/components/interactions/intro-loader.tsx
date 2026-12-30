@@ -41,6 +41,11 @@ export function IntroLoader() {
     window.addEventListener("load", onLoad);
 
     const started = Date.now();
+    // Safety: hero choreography gate opens no later than 1.6s regardless.
+    const safety = window.setTimeout(
+      () => document.documentElement.classList.add("hero-ready"),
+      1600,
+    );
     const tick = window.setInterval(() => {
       const elapsed = Date.now() - started;
       setProgress((current) => {
@@ -54,6 +59,7 @@ export function IntroLoader() {
 
     return () => {
       window.clearInterval(tick);
+      window.clearTimeout(safety);
       window.removeEventListener("load", onLoad);
       html.style.overflow = previousOverflow;
     };
@@ -61,6 +67,9 @@ export function IntroLoader() {
 
   useEffect(() => {
     if (progress < 100) return;
+    // Open the hero gate as the loader starts fading, so kinetic type and
+    // hero reveals play in front of the visitor, not behind the overlay.
+    document.documentElement.classList.add("hero-ready");
     const fadeTimer = window.setTimeout(() => setLeaving(true), 120);
     const goneTimer = window.setTimeout(() => {
       setGone(true);

@@ -146,7 +146,7 @@ export function CommandPalette() {
       <button
         type="button"
         aria-label="Close command palette"
-        className="absolute inset-0 cursor-default bg-[color-mix(in_srgb,var(--foreground)_45%,transparent)] backdrop-blur-[2px]"
+        className="absolute inset-0 cursor-default bg-[color-mix(in_srgb,var(--foreground)_0%,transparent)] backdrop-blur-md backdrop-saturate-[1.5]"
         onClick={closePalette}
         tabIndex={-1}
       />
@@ -154,7 +154,7 @@ export function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="animate-enter relative w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-surface shadow-overlay"
+        className="palette-enter relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/25 bg-[color-mix(in_srgb,var(--surface)_72%,transparent)] shadow-[0_24px_64px_-16px_rgb(0_0_0/0.35),inset_0_1px_0_rgb(255_255_255/0.22)] backdrop-blur-2xl backdrop-saturate-[1.5]"
         onKeyDown={(event) => {
           // Simple focus trap: Tab cycles only within the dialog.
           if (event.key !== "Tab") return;
@@ -176,7 +176,7 @@ export function CommandPalette() {
           }
         }}
       >
-        <div className="flex items-center gap-3 border-b border-line px-5">
+        <div className="flex items-center gap-3 border-b border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] px-5">
           <span aria-hidden="true" className="font-mono text-accent-strong">
             ⌘
           </span>
@@ -207,7 +207,7 @@ export function CommandPalette() {
           />
           <kbd
             aria-hidden="true"
-            className="hidden shrink-0 rounded border border-line-strong bg-surface-sunken px-2 py-0.5 font-mono text-caption text-muted sm:block"
+            className="hidden shrink-0 rounded border border-[color-mix(in_srgb,var(--foreground)_18%,transparent)] bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-2 py-0.5 font-mono text-caption text-muted sm:block"
           >
             ESC
           </kbd>
@@ -258,7 +258,7 @@ export function CommandPalette() {
           </p>
         )}
 
-        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line px-5 py-3 font-mono text-caption text-faint">
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] px-5 py-3 font-mono text-caption text-muted">
           <span>
             <kbd aria-label="Arrow down">↑↓</kbd> navigate
           </span>
@@ -291,8 +291,8 @@ export function CommandPaletteTrigger() {
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT))}
       aria-label={`Open command palette (${isMac ? "Command" : "Control"} + K)`}
       className={cn(
-        "hidden h-11 items-center gap-2 rounded-full px-3 text-muted",
-        "transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-sunken hover:text-foreground active:scale-90 md:inline-flex",
+        "inline-flex h-11 items-center gap-2 rounded-full px-3 text-muted",
+        "transition-[background-color,color,transform] duration-(--motion-fast) ease-(--ease-standard) hover:bg-surface-sunken hover:text-foreground active:scale-90",
       )}
     >
       <svg

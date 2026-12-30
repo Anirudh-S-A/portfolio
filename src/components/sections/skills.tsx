@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { GhostWord } from "@/components/ui/ghost-word";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { StaggerGroup, StaggerItem } from "@/components/ui/stagger";
@@ -17,8 +18,9 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-24 bg-surface-sunken/45 py-20 lg:py-28"
+      className="relative scroll-mt-24 overflow-x-clip bg-surface-sunken/45 py-20 lg:py-28"
     >
+      <GhostWord factor={0.07}>BENCH</GhostWord>
       <Container>
         <SectionHeading
           index="03"

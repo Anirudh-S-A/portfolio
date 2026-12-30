@@ -1,14 +1,18 @@
 import { Container } from "@/components/ui/container";
 import { GhostWord } from "@/components/ui/ghost-word";
 import { ArrowLink } from "@/components/ui/link";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { TiltCard } from "@/components/ui/tilt-card";
+import { ProjectCard } from "@/components/projects/project-card";
 import { featuredProjects } from "@/data/projects";
-import { HorizontalWorkTrack } from "./horizontal-work-track";
 
 /**
- * Featured projects (Phase 10–13 recomposition) — pinned horizontal
- * track on desktop (vertical scroll drives horizontal travel), static
- * vertical stack on mobile/reduced-motion. Full explorer at /projects.
+ * Featured projects — simple side-by-side cards (the pinned horizontal
+ * shelf was removed: it clipped on short screens and dominated the page).
+ * Two compact cards on desktop, stacked on mobile, with tilt/spotlight
+ * hover and the card's expandable quick facts.
  */
 export function Projects() {
   return (
@@ -28,23 +32,34 @@ export function Projects() {
               <em className="font-light text-accent-strong italic">honestly labelled.</em>
             </span>
           }
-          description="Flagship entries open into full case studies — problem, architecture, challenges, results, and lessons. On desktop, keep scrolling to travel the shelf; on mobile it stacks."
+          description="Flagship entries open into full case studies — problem, architecture, challenges, results, and lessons."
         />
-      </Container>
 
-      {featuredProjects.length > 0 ? (
-        <HorizontalWorkTrack featured={featuredProjects} />
-      ) : (
-        <Container>
+        {featuredProjects.length > 0 ? (
+          <ul
+            className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2"
+            aria-label="Featured projects"
+          >
+            {featuredProjects.map((project, i) => (
+              <li key={project.slug}>
+                <Reveal delay={i * 100} className="h-full">
+                  <TiltCard className="h-full">
+                    <SpotlightCard className="h-full rounded-lg">
+                      <ProjectCard project={project} className="h-full" />
+                    </SpotlightCard>
+                  </TiltCard>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        ) : (
           <p className="mt-10 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-12 text-center text-body text-muted">
             No featured projects yet — verified work will be marked featured in{" "}
             <code className="font-mono text-small">src/data/projects.ts</code>.
           </p>
-        </Container>
-      )}
+        )}
 
-      <Container>
-        <div className="mt-4">
+        <div className="mt-10">
           <ArrowLink href="/projects">Open the project explorer</ArrowLink>
         </div>
       </Container>
