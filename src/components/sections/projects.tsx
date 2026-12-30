@@ -36,12 +36,9 @@ export function Projects() {
         />
 
         {featuredProjects.length > 0 ? (
-          <ul
-            className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2"
-            aria-label="Featured projects"
-          >
+          <ul className="mt-12 flex flex-wrap gap-6" aria-label="Featured projects">
             {featuredProjects.map((project, i) => (
-              <li key={project.slug}>
+              <li key={project.slug} className="w-full sm:w-[min(26rem,100%)]">
                 <Reveal delay={i * 100} className="h-full">
                   <TiltCard className="h-full">
                     <SpotlightCard className="h-full rounded-lg">
